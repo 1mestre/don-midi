@@ -112,27 +112,38 @@
   <main class="panel">
     <div class="kicker" id="kicker">Confirmed</div>
     <h1 id="heading">Your files are ready</h1>
-    <p class="sub" id="sub">Starting the download automatically.</p>
+    <p class="sub" id="sub">Your download should start on its own. If it does not, use the button below.</p>
 
     <button class="btn-primary hidden" id="zipBtn" type="button">Download ZIP</button>
 
     <div class="secondary-row hidden" id="pdfRow">
-      <button class="link-subtle" id="pdfBtn" type="button">Sheet music PDF only</button>
+      <button class="link-subtle" id="pdfBtn" type="button">Download PDF only</button>
     </div>
 
-    <p class="foot" id="foot">A copy is also in your confirmation email and Whop messages.</p>
+    <p class="foot" id="foot">A copy is also in your email and Whop messages.</p>
   </main>
 
   <script>
     (function () {
       var raw = window.location.hash ? window.location.hash.slice(1) : (window.location.search ? window.location.search.slice(1) : "");
       var params = new URLSearchParams(raw);
-      var lang = (params.get("l") || "en").toLowerCase().slice(0, 2);
+      var lang = (params.get("l") || "en").toLowerCase().split("-")[0];
       var title = params.get("t") || "";
       var artist = params.get("a") || "";
       var zip = params.get("z") || "";
       var pdf = params.get("p") || "";
       var label = artist && title ? (artist + " - " + title) : (title || "Don Midi Sheet Music");
+
+      var COPY = {
+        en: { kicker: "Confirmed", sub: "Your download should start on its own. If it does not, use the button below.", zip: "Download ZIP", prep: "Preparing file...", saved: "Saved as \"{f}\".", missing: "No file was attached to this link. Check your email or Whop messages.", pdf: "Download PDF only", foot: "A copy is also in your email and Whop messages.", pdfSuffix: "Sheet Music" },
+        es: { kicker: "Confirmado", sub: "Tu descarga debería empezar sola. Si no empieza, usa el botón de abajo.", zip: "Descargar ZIP", prep: "Preparando archivo...", saved: "Guardado como «{f}».", missing: "No encontramos un archivo en este enlace. Revisa tu correo o tus mensajes de Whop.", pdf: "Descargar solo el PDF", foot: "También te enviamos una copia por correo y al chat de Whop.", pdfSuffix: "Partitura" },
+        de: { kicker: "Bestätigt", sub: "Dein Download sollte automatisch starten. Falls nicht, nutze den Button unten.", zip: "ZIP herunterladen", prep: "Datei wird vorbereitet...", saved: "Gespeichert als „{f}“.", missing: "Kein Download-Link gefunden. Prüfe bitte deine E-Mail oder Whop-Nachrichten.", pdf: "Nur Noten-PDF laden", foot: "Eine Kopie liegt auch in deiner E-Mail und im Whop-Chat.", pdfSuffix: "Noten" },
+        fr: { kicker: "Confirmé", sub: "Le téléchargement devrait démarrer seul. Sinon, utilisez le bouton ci-dessous.", zip: "Télécharger le ZIP", prep: "Préparation...", saved: "Enregistré sous « {f} ».", missing: "Aucun fichier trouvé dans ce lien. Vérifiez votre e-mail ou vos messages Whop.", pdf: "Télécharger le PDF seul", foot: "Une copie vous a aussi été envoyée par e-mail et sur Whop.", pdfSuffix: "Partition" },
+        nl: { kicker: "Bevestigd", sub: "Je download start vanzelf. Gebruik anders de knop hieronder.", zip: "ZIP downloaden", prep: "Bestand voorbereiden...", saved: "Opgeslagen als '{f}'.", missing: "Geen bestand gevonden in deze link. Bekijk je e-mail of Whop-berichten.", pdf: "Alleen PDF downloaden", foot: "Een kopie staat ook in je e-mail en Whop-berichten.", pdfSuffix: "Bladmuziek" },
+        pt: { kicker: "Confirmado", sub: "Seu download deve começar sozinho. Se não começar, use o botão abaixo.", zip: "Baixar ZIP", prep: "Preparando arquivo...", saved: "Salvo como \"{f}\".", missing: "Nenhum arquivo neste link. Confira seu e-mail ou suas mensagens no Whop.", pdf: "Baixar apenas o PDF", foot: "Uma cópia também foi enviada para seu e-mail e chat do Whop.", pdfSuffix: "Partitura" },
+        it: { kicker: "Confermato", sub: "Il download dovrebbe partire da solo. Altrimenti usa il pulsante qui sotto.", zip: "Scarica ZIP", prep: "Preparazione...", saved: "Salvato come \"{f}\".", missing: "Nessun file trovato in questo link. Controlla email o messaggi Whop.", pdf: "Scarica solo PDF", foot: "Una copia è anche nella tua email e nei messaggi Whop.", pdfSuffix: "Spartito" }
+      };
+      var T = COPY[lang] || COPY.en;
 
       function cleanFilename(name) {
         return name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim() || "Don Midi";
@@ -151,11 +162,10 @@
       var safePdf = safeHttps(pdf);
       var baseName = cleanFilename(label);
       var zipName = baseName + ".zip";
-      var pdfName = baseName + " - Sheet Music.pdf";
-      var isEs = lang === "es";
+      var pdfName = baseName + " - " + T.pdfSuffix + ".pdf";
 
       document.title = baseName + " — Don Midi";
-      document.getElementById("kicker").textContent = isEs ? "Confirmado" : "Confirmed";
+      document.getElementById("kicker").textContent = T.kicker;
       document.getElementById("heading").textContent = baseName;
 
       var subEl = document.getElementById("sub");
@@ -164,20 +174,16 @@
       var pdfBtn = document.getElementById("pdfBtn");
       var footEl = document.getElementById("foot");
 
-      subEl.textContent = isEs
-        ? "Tu descarga debería empezar sola. Si no empieza, usa el botón de abajo."
-        : "Your download should start on its own. If it does not, use the button below.";
-      zipBtn.textContent = isEs ? "Descargar ZIP" : "Download ZIP";
-      pdfBtn.textContent = isEs ? "Descargar solo el PDF" : "Download PDF only";
-      footEl.textContent = isEs
-        ? "También te enviamos una copia por correo y al chat de Whop."
-        : "A copy is also in your email and Whop messages.";
+      subEl.textContent = T.sub;
+      zipBtn.textContent = T.zip;
+      pdfBtn.textContent = T.pdf;
+      footEl.textContent = T.foot;
 
       var blobCache = {};
       async function downloadNamed(url, filename, buttonEl) {
         var origText = buttonEl ? buttonEl.textContent : "";
         try {
-          if (buttonEl) buttonEl.textContent = isEs ? "Preparando archivo..." : "Preparing file...";
+          if (buttonEl) buttonEl.textContent = T.prep;
           var blobUrl = blobCache[url];
           if (!blobUrl) {
             var res = await fetch(url, { mode: "cors", credentials: "omit" });
@@ -192,9 +198,7 @@
           document.body.appendChild(a);
           a.click();
           a.remove();
-          subEl.textContent = isEs
-            ? "Guardado como «" + filename + "»."
-            : "Saved as \"" + filename + "\".";
+          subEl.textContent = T.saved.replace("{f}", filename);
         } catch (err) {
           window.location.href = url;
         } finally {
@@ -206,9 +210,7 @@
         zipBtn.classList.remove("hidden");
         zipBtn.addEventListener("click", function () { downloadNamed(safeZip, zipName, zipBtn); });
       } else {
-        subEl.textContent = isEs
-          ? "No encontramos un archivo en este enlace. Revisa tu correo o tus mensajes de Whop."
-          : "No file was attached to this link. Check your email or Whop messages.";
+        subEl.textContent = T.missing;
       }
 
       if (safePdf) {
