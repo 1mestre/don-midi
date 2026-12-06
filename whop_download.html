@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Don Midi — Download Ready</title>
+  <style>
+    :root { --bg:#0b0e14; --card:#141925; --fg:#f4f6fb; --muted:#9aa5b8; --accent:#e8b948; --accent-fg:#111319; --border:#252d3f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#1a2234,var(--bg)); color:var(--fg); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .wrap { width:100%; max-width:580px; display:flex; flex-direction:column; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:23px; line-height:1.25; }
+    h2 { margin:0 0 6px; font-size:17px; line-height:1.3; }
+    p { margin:0 0 18px; color:var(--muted); line-height:1.5; font-size:14.5px; }
+    .actions { display:flex; flex-direction:column; gap:10px; }
+    a.btn, button.btn { display:block; width:100%; text-align:center; text-decoration:none; font-weight:700; padding:13px 18px; border-radius:12px; font-size:15px; border:none; cursor:pointer; transition:transform .12s ease,opacity .12s ease; }
+    a.btn:hover, button.btn:hover { transform:translateY(-1px); opacity:.95; }
+    .btn-primary { background:var(--accent); color:var(--accent-fg); }
+    .btn-secondary { background:#1e2638; color:var(--fg); border:1px solid var(--border) !important; }
+    .status { font-size:13px; color:var(--accent); margin:-6px 0 14px; min-height:18px; }
+    .upsells { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; }
+    @media (max-width:560px) { .upsells { grid-template-columns:1fr; } }
+    .offer { background:#182032; border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .offer .price { color:var(--accent); font-weight:800; font-size:18px; margin-bottom:6px; }
+    .offer p { font-size:13px; margin:0 0 12px; }
+    .gift { margin-top:6px; padding:13px 15px; background:#192030; border:1px solid var(--border); border-radius:12px; font-size:13.5px; color:#d5dce8; }
+    .gift a { color:var(--accent); font-weight:700; text-decoration:none; }
+    .note { margin:14px 0 0; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="badge" id="badge">Payment Confirmed</div>
+      <h1 id="heading">Your Sheet Music &amp; MIDI is Ready</h1>
+      <p id="sub">Starting your named download automatically...</p>
+      <div class="status" id="status"></div>
+      <div class="actions">
+        <button class="btn btn-primary hidden" id="zipBtn" type="button">Download Full Package (.ZIP: PDF + MIDI + MusicXML)</button>
+        <button class="btn btn-secondary hidden" id="pdfBtn" type="button">Download Sheet Music Only (.PDF)</button>
+        <a class="btn btn-secondary hidden" id="rawZipLink" target="_blank" rel="noopener">Direct Fallback Link (.ZIP)</a>
+      </div>
+      <p class="note" id="note">Your files are also sent via email / Whop Support Chat if needed.</p>
+    </section>
+
+    <section class="card" style="padding:22px;">
+      <div class="badge" id="upBadge">Popular Upgrades</div>
+      <div class="upsells">
+        <div class="offer">
+          <div>
+            <div class="price">+$1.99 <span style="font-size:12px;font-weight:500;color:#9aa5b8;">one-time</span></div>
+            <h2 id="up1Title">Complete Practice Pack</h2>
+            <p id="up1Desc">75% Slow Practice MP3 Audio + Studio Piano MP3 + Split Chords &amp; Single-Hand Melody MIDI.</p>
+          </div>
+          <a class="btn btn-secondary" id="up1Btn" href="https://whop.com/checkout/plan_Fn2RAsw4IeMCY" target="_blank" rel="noopener">Add Practice Pack — $1.99 &rarr;</a>
+        </div>
+        <div class="offer" style="border-color:rgba(232,185,72,.55);">
+          <div>
+            <div class="price">$4.99 <span style="font-size:12px;text-decoration:line-through;color:#9aa5b8;">$9.99/mo</span></div>
+            <h2 id="up2Title">All-Access (20 Songs/mo)</h2>
+            <p id="up2Desc">Download any 20 songs per month from our 4,900+ catalog. Code <strong>FIRST5</strong> (50% off 2 months) pre-applied.</p>
+          </div>
+          <a class="btn btn-primary" id="up2Btn" href="https://whop.com/checkout/plan_mZnDncdFxS9ap?promoCode=FIRST5" target="_blank" rel="noopener">Get 20 Songs/mo — $4.99 &rarr;</a>
+        </div>
+      </div>
+      <div class="gift" id="giftBox" style="margin-top:14px;">
+        Want a <strong>FREE Sheet Music + MIDI of ANY song</strong> (even if not in our catalog yet)?
+        <a id="surveyLink" href="./survey.html">Answer 6 quick questions (45s) &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var raw = window.location.hash ? window.location.hash.slice(1) : (window.location.search ? window.location.search.slice(1) : "");
+      var params = new URLSearchParams(raw);
+      var tid = params.get("id") || "";
+      var lang = (params.get("l") || "en").toLowerCase().slice(0, 2);
+      var title = params.get("t") || "";
+      var artist = params.get("a") || "";
+      var zip = params.get("z") || "";
+      var pdf = params.get("p") || "";
+      var label = artist && title ? (artist + " - " + title) : (title || "Don Midi Sheet Music");
+
+      function cleanFilename(name) {
+        return name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim() || "Don Midi";
+      }
+      function safeHttps(u) {
+        try {
+          var url = new URL(u);
+          if (url.protocol === "https:" && (url.hostname === "whop.com" || url.hostname.endsWith(".whop.com"))) {
+            return url.toString();
+          }
+        } catch (e) {}
+        return "";
+      }
+
+      var safeZip = safeHttps(zip);
+      var safePdf = safeHttps(pdf);
+      var baseName = cleanFilename(label);
+      var zipName = baseName + " - Sheet Music & MIDI.zip";
+      var pdfName = baseName + " - Sheet Music.pdf";
+
+      if (lang === "es") {
+        document.getElementById("badge").textContent = "Pago Confirmado";
+        document.getElementById("sub").textContent = "Iniciando descarga automática con el nombre de tu canción...";
+        document.getElementById("zipBtn").textContent = "Descargar Paquete Completo (.ZIP: PDF + MIDI + MusicXML)";
+        document.getElementById("pdfBtn").textContent = "Descargar Solo Partitura (.PDF)";
+        document.getElementById("upBadge").textContent = "Mejoras Disponibles";
+        document.getElementById("up1Title").textContent = "Complete Practice Pack";
+        document.getElementById("up1Desc").textContent = "Audio MP3 lento al 75% + Audio Piano de estudio + MIDI de Acordes y Melodía por separado.";
+        document.getElementById("up1Btn").textContent = "Añadir Practice Pack — $1.99 →";
+        document.getElementById("up2Title").textContent = "Membresía All-Access (20/mes)";
+        document.getElementById("up2Desc").innerHTML = "Descarga 20 canciones al mes del catálogo de +4,900 temas. Código <strong>FIRST5</strong> (50% off × 2 meses) aplicado.";
+        document.getElementById("up2Btn").textContent = "20 Canciones/mes — $4.99 →";
+        document.getElementById("giftBox").innerHTML = "¿Quieres GRATIS la Partitura + MIDI de <strong>CUALQUIER canción</strong> (aunque no esté en catálogo)? <a id=\"surveyLink\" href=\"./survey.html\">Responde 6 preguntas rápidas (45 s) →</a>";
+      }
+
+      document.title = baseName + " — Don Midi";
+      document.getElementById("heading").textContent = baseName + (lang === "es" ? " — Descarga Lista" : " — Download Ready");
+
+      var statusEl = document.getElementById("status");
+      var subEl = document.getElementById("sub");
+      var zipBtn = document.getElementById("zipBtn");
+      var pdfBtn = document.getElementById("pdfBtn");
+      var rawZipLink = document.getElementById("rawZipLink");
+      var blobCache = {};
+
+      async function downloadNamed(url, filename, buttonEl) {
+        var origText = buttonEl ? buttonEl.textContent : "";
+        try {
+          if (statusEl) statusEl.textContent = (lang === "es" ? "Descargando \"" : "Downloading \"") + filename + "\"...";
+          if (buttonEl) buttonEl.textContent = lang === "es" ? "Descargando..." : "Downloading...";
+          var blobUrl = blobCache[url];
+          if (!blobUrl) {
+            var res = await fetch(url, { mode: "cors", credentials: "omit" });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            var blob = await res.blob();
+            blobUrl = URL.createObjectURL(blob);
+            blobCache[url] = blobUrl;
+          }
+          var a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (statusEl) statusEl.textContent = (lang === "es" ? "Guardado como \"" : "Saved as \"") + filename + "\".";
+          if (subEl) subEl.textContent = lang === "es"
+            ? "Tu archivo se descargó con el nombre correcto. Puedes volver a descargarlo abajo:"
+            : "Downloaded with the exact song filename. Click below anytime to re-download:";
+        } catch (err) {
+          if (statusEl) statusEl.textContent = lang === "es" ? "Abriendo descarga directa..." : "Opening direct download link...";
+          window.location.href = url;
+        } finally {
+          if (buttonEl && origText) buttonEl.textContent = origText;
+        }
+      }
+
+      if (safeZip) {
+        zipBtn.classList.remove("hidden");
+        zipBtn.addEventListener("click", function () { downloadNamed(safeZip, zipName, zipBtn); });
+        rawZipLink.href = safeZip;
+        rawZipLink.classList.remove("hidden");
+      }
+      if (safePdf) {
+        pdfBtn.classList.remove("hidden");
+        pdfBtn.addEventListener("click", function () { downloadNamed(safePdf, pdfName, pdfBtn); });
+      }
+
+      var surveyUrl = new URL("./survey.html", window.location.href);
+      if (tid) surveyUrl.searchParams.set("tid", tid);
+      if (lang) surveyUrl.searchParams.set("lang", lang);
+      var sl = document.getElementById("surveyLink");
+      if (sl) sl.href = surveyUrl.toString();
+
+      if (safeZip) {
+        setTimeout(function () { downloadNamed(safeZip, zipName, zipBtn); }, 250);
+      } else {
+        subEl.textContent = lang === "es"
+          ? "No encontramos enlace de archivo en esta URL. Revisa tu correo o Whop Support Chat."
+          : "No download link was found in this URL. Please check your confirmation email or Whop Support Chat.";
+      }
+    })();
+  </script>
+</body>
+</html>

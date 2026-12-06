@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Don Midi — Request Any Free Song</title>
+  <style>
+    :root { --bg:#0b0e14; --card:#141925; --fg:#f4f6fb; --muted:#9aa5b8; --accent:#e8b948; --accent-fg:#111319; --border:#252d3f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#1a2234,var(--bg)); color:var(--fg); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .card { width:100%; max-width:560px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .kicker { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.25; }
+    p.sub { margin:0 0 20px; color:var(--muted); font-size:14.5px; line-height:1.5; }
+    .progress { height:6px; background:#1e2638; border-radius:999px; overflow:hidden; margin-bottom:22px; }
+    .progress > div { height:100%; background:var(--accent); width:16.6%; transition:width .2s ease; }
+    .q-title { font-size:17px; font-weight:700; margin:0 0 14px; }
+    .opts { display:flex; flex-direction:column; gap:10px; }
+    button.opt { text-align:left; background:#1b2232; color:var(--fg); border:1px solid var(--border); border-radius:12px; padding:13px 15px; font-size:14.5px; font-weight:600; cursor:pointer; transition:border-color .12s ease,background .12s ease; }
+    button.opt:hover { border-color:var(--accent); background:#21293c; }
+    input.txt { width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--border); background:#0f131d; color:var(--fg); font-size:15px; margin-bottom:12px; }
+    .btn { display:block; width:100%; text-align:center; text-decoration:none; font-weight:700; padding:14px 18px; border-radius:12px; font-size:15px; border:none; cursor:pointer; margin-top:8px; }
+    .btn-primary { background:var(--accent); color:var(--accent-fg); }
+    .btn-secondary { background:#1e2638; color:var(--fg); border:1px solid var(--border); }
+    .reward { background:#192132; border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .summary { white-space:pre-wrap; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#cbd5e1; background:#0b0e14; padding:12px; border-radius:10px; border:1px solid var(--border); margin:12px 0; }
+    .hidden { display:none !important; }
+    .back { margin-top:14px; background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; padding:0; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="kicker" id="kicker">DON MIDI · 45 SECONDS</div>
+    <h1 id="headline">Get ANY Song Sheet Music + MIDI Free</h1>
+    <p class="sub" id="subhead">Answer 6 quick questions and tell us which song you want — even if it is not in our catalog yet. We will transcribe it and send you the PDF + MIDI free.</p>
+
+    <div id="quizBox">
+      <div class="progress"><div id="bar"></div></div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="opts" id="optsBox"></div>
+      <div id="inputBox" class="hidden">
+        <input class="txt" id="txtInput" type="text" placeholder="">
+        <input class="txt hidden" id="emailInput" type="email" placeholder="your@email.com (where we send your free PDF + MIDI)">
+        <button class="btn btn-primary" id="nextBtn" type="button">Continue &rarr;</button>
+      </div>
+      <button class="back hidden" id="backBtn" type="button">&larr; Previous question</button>
+    </div>
+
+    <div id="doneBox" class="hidden">
+      <div class="reward">
+        <strong id="doneTitle">You unlocked your free custom song!</strong>
+        <p class="sub" id="doneDesc" style="margin:8px 0 10px;">Send your request in 1 tap via Whop Support Chat or Email (already copied to your clipboard):</p>
+        <div class="summary" id="summaryBox"></div>
+        <button class="btn btn-secondary" id="copySummaryBtn" type="button">Copy Request Details</button>
+        <a class="btn btn-primary" href="https://whop.com/messages" target="_blank" rel="noopener" id="whopChatBtn">Paste in Whop Support Chat &rarr;</a>
+        <a class="btn btn-secondary" id="claimMailBtn" href="#">Or Send by Email &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var qs = new URLSearchParams(window.location.search || (window.location.hash ? window.location.hash.slice(1) : ""));
+      var lang = (qs.get("lang") || "en").toLowerCase().slice(0, 2);
+      var tid = qs.get("tid") || "";
+      var isEs = lang === "es";
+
+      var COPY = isEs ? {
+        kicker: "DON MIDI · 45 SEGUNDOS",
+        headline: "Llévate GRATIS la Partitura + MIDI de CUALQUIER Canción",
+        subhead: "Aunque todavía no esté en nuestro catálogo. Responde 6 preguntas rápidas y te enviamos gratis el PDF + MIDI de la canción que pidas.",
+        cont: "Continuar →",
+        finish: "Pedir mi canción gratis →",
+        back: "← Pregunta anterior",
+        doneTitle: "¡Listo! Tu canción gratis está desbloqueada",
+        doneDesc: "Envía tu solicitud con 1 clic en Whop Support Chat o por correo (ya quedó copiada):",
+        copyBtn: "Copiar solicitud",
+        copied: "¡Solicitud copiada!",
+        whopBtn: "Pegar en Whop Support Chat →",
+        mailBtn: "O enviar por Correo →",
+        questions: [
+          { type: "choice", q: "1/6 — ¿Cuál es tu nivel en piano?", opts: ["Principiante", "Intermedio", "Avanzado", "Retomando"] },
+          { type: "choice", q: "2/6 — ¿Cómo prefieres practicar tus canciones?", opts: ["PDF impreso", "Tablet (iPad / forScore)", "MIDI en Synthesia", "En un DAW (FL Studio, Ableton, Logic...)"] },
+          { type: "choice", q: "3/6 — ¿Qué se te dificulta más al sacar una canción?", opts: ["Coordinar dos manos", "Ritmo y tiempo", "Leer partitura", "Tocar a velocidad real"] },
+          { type: "choice", q: "4/6 — ¿Te sirve el MIDI lento al 75% que incluimos en el ZIP?", opts: ["Sí, me ayuda muchísimo", "Aún no lo probé", "Prefiero tocar directo al 100%"] },
+          { type: "choice", q: "5/6 — ¿Prefieres arreglos fieles al original o simplificados?", opts: ["Fieles al piano / canción original", "Un poco más fáciles de leer", "Ambos si se puede"] },
+          { type: "text_email", q: "6/6 — ¿Qué canción quieres GRATIS (aunque no esté en nuestro catálogo) y a qué correo la enviamos?", placeholder: "Artista - Canción que quieres gratis", emailPlaceholder: "tu@correo.com" }
+        ]
+      } : {
+        kicker: "DON MIDI · 45 SECONDS",
+        headline: "Get ANY Song Sheet Music + MIDI Free",
+        subhead: "Even if it is not in our catalog yet. Answer 6 quick questions and we will prepare & send you the PDF + MIDI for the song you pick.",
+        cont: "Continue →",
+        finish: "Unlock My Free Song →",
+        back: "← Previous question",
+        doneTitle: "Done! Your free song request is ready",
+        doneDesc: "Tap below to send your song choice in Whop Support Chat or Email (already copied):",
+        copyBtn: "Copy Request",
+        copied: "Copied!",
+        whopBtn: "Paste in Whop Support Chat →",
+        mailBtn: "Or Send via Email →",
+        questions: [
+          { type: "choice", q: "1/6 — What is your current piano level?", opts: ["Beginner", "Intermediate", "Advanced", "Returning player"] },
+          { type: "choice", q: "2/6 — How do you usually practice?", opts: ["Printed PDF", "Tablet PDF (iPad / forScore)", "Synthesia MIDI", "Inside a DAW"] },
+          { type: "choice", q: "3/6 — What slows you down most on a new song?", opts: ["Two-hand coordination", "Rhythm & timing", "Reading sheet music", "Full tempo"] },
+          { type: "choice", q: "4/6 — Do you use the 75% slow MIDI inside your ZIP?", opts: ["Yes, love it", "Haven't tried it yet", "I prefer 100% speed"] },
+          { type: "choice", q: "5/6 — Which arrangement style do you prefer?", opts: ["True to the original track", "Slightly simplified / easier to play", "Both options"] },
+          { type: "text_email", q: "6/6 — Which song do you want FREE (even if not in our catalog yet) and your email?", placeholder: "Artist - Song you want free", emailPlaceholder: "you@email.com" }
+        ]
+      };
+
+      document.getElementById("kicker").textContent = COPY.kicker;
+      document.getElementById("headline").textContent = COPY.headline;
+      document.getElementById("subhead").textContent = COPY.subhead;
+      document.getElementById("backBtn").textContent = COPY.back;
+      document.getElementById("doneTitle").textContent = COPY.doneTitle;
+      document.getElementById("doneDesc").textContent = COPY.doneDesc;
+      document.getElementById("copySummaryBtn").textContent = COPY.copyBtn;
+      document.getElementById("whopChatBtn").textContent = COPY.whopBtn;
+      document.getElementById("claimMailBtn").textContent = COPY.mailBtn;
+
+      var answers = [];
+      var step = 0;
+      var bar = document.getElementById("bar");
+      var qTitle = document.getElementById("qTitle");
+      var optsBox = document.getElementById("optsBox");
+      var inputBox = document.getElementById("inputBox");
+      var txtInput = document.getElementById("txtInput");
+      var emailInput = document.getElementById("emailInput");
+      var nextBtn = document.getElementById("nextBtn");
+      var backBtn = document.getElementById("backBtn");
+      var finalSummary = "";
+
+      function render() {
+        var total = COPY.questions.length;
+        bar.style.width = (((step + 1) / total) * 100) + "%";
+        backBtn.classList.toggle("hidden", step === 0);
+        var item = COPY.questions[step];
+        qTitle.textContent = item.q;
+        optsBox.innerHTML = "";
+        if (item.type === "choice") {
+          optsBox.classList.remove("hidden");
+          inputBox.classList.add("hidden");
+          item.opts.forEach(function (label) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.textContent = label;
+            b.addEventListener("click", function () {
+              answers[step] = label;
+              advance();
+            });
+            optsBox.appendChild(b);
+          });
+        } else {
+          optsBox.classList.add("hidden");
+          inputBox.classList.remove("hidden");
+          txtInput.value = answers[step] && answers[step].text ? answers[step].text : "";
+          txtInput.placeholder = item.placeholder || "";
+          emailInput.classList.toggle("hidden", item.type !== "text_email");
+          if (item.type === "text_email") {
+            emailInput.placeholder = item.emailPlaceholder || "you@email.com";
+            emailInput.value = answers[step] && answers[step].email ? answers[step].email : "";
+          }
+          nextBtn.textContent = step === total - 1 ? COPY.finish : COPY.cont;
+          txtInput.focus();
+        }
+      }
+
+      function advance() {
+        if (step < COPY.questions.length - 1) {
+          step++;
+          render();
+        } else {
+          finish();
+        }
+      }
+
+      nextBtn.addEventListener("click", function () {
+        var item = COPY.questions[step];
+        answers[step] = item.type === "text_email"
+          ? { text: txtInput.value.trim(), email: emailInput.value.trim() }
+          : txtInput.value.trim();
+        advance();
+      });
+
+      backBtn.addEventListener("click", function () {
+        if (step > 0) { step--; render(); }
+      });
+
+      function finish() {
+        document.getElementById("quizBox").classList.add("hidden");
+        document.getElementById("doneBox").classList.remove("hidden");
+        finalSummary = [
+          "Free Custom Song Request (Don Midi)",
+          "Ref Track: " + (tid || "n/a") + " | Lang: " + lang,
+          "Level: " + (answers[0] || ""),
+          "Format: " + (answers[1] || ""),
+          "Challenge: " + (answers[2] || ""),
+          "75% Slow MIDI: " + (answers[3] || ""),
+          "Style: " + (answers[4] || ""),
+          "Requested Free Song: " + ((answers[5] && answers[5].text) || ""),
+          "Email: " + ((answers[5] && answers[5].email) || "")
+        ].join("\n");
+        document.getElementById("summaryBox").textContent = finalSummary;
+        var subject = encodeURIComponent("Don Midi Free Song Request: " + ((answers[5] && answers[5].text) || "Any Song"));
+        document.getElementById("claimMailBtn").href = "mailto:?subject=" + subject + "&body=" + encodeURIComponent(finalSummary);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(finalSummary).catch(function () {});
+        }
+      }
+
+      document.getElementById("copySummaryBtn").addEventListener("click", function () {
+        if (navigator.clipboard && finalSummary) {
+          navigator.clipboard.writeText(finalSummary).then(function () {
+            document.getElementById("copySummaryBtn").textContent = COPY.copied;
+          }).catch(function () {});
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
