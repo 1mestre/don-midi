@@ -146,6 +146,12 @@
       border-radius: 14px;
       margin: 14px 0 16px;
     }
+    .err {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: #d93025;
+      min-height: 18px;
+    }
     .back {
       margin-top: 16px;
       background: none;
@@ -183,22 +189,35 @@
           <label for="emailInput" id="emailLbl">Email for your files</label>
           <input class="txt" id="emailInput" type="email" placeholder="you@email.com">
         </div>
-        <button class="btn btn-primary" id="nextBtn" type="button">Finish request</button>
+        <p class="err hidden" id="errMsg"></p>
+        <button class="btn btn-primary" id="nextBtn" type="button">Send request</button>
       </div>
       <button class="back hidden" id="backBtn" type="button">Back</button>
     </div>
 
     <div id="doneBox" class="hidden">
-      <div class="q-title" id="doneTitle">Request ready</div>
-      <p class="sub" id="doneDesc">We copied the details below. Send them in Whop Support Chat or by email so we can deliver your sheet music and MIDI.</p>
+      <div class="q-title" id="doneTitle">Request sent</div>
+      <p class="sub" id="doneDesc"></p>
       <div class="summary" id="summaryBox"></div>
-      <a class="btn btn-primary" href="https://whop.com/messages" target="_blank" rel="noopener" id="whopChatBtn">Send in Whop Chat</a>
-      <a class="btn btn-secondary" id="claimMailBtn" href="#">Send by email</a>
+      <a class="btn btn-primary" href="https://whop.com/don-midi/" id="doneCtaBtn">Back to Don Midi</a>
+      <a class="btn btn-secondary hidden" href="https://whop.com/messages" target="_blank" rel="noopener" id="whopChatBtn">Send in Whop Chat</a>
     </div>
   </main>
 
   <script>
     (function () {
+      var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfnASkN51zTZMpzwO5-26nUrejbUaV7s9GGRoRh34g7VVuKPw/formResponse";
+      var ENTRY_IDS = {
+        refLang: "entry.1281509545",
+        level: "entry.504354993",
+        practice: "entry.1754548455",
+        challenge: "entry.972950919",
+        slowMidi: "entry.1217002535",
+        style: "entry.782946993",
+        song: "entry.857387696",
+        email: "entry.89526411"
+      };
+
       var qs = new URLSearchParams(window.location.search || (window.location.hash ? window.location.hash.slice(1) : ""));
       var lang = (qs.get("lang") || "en").toLowerCase().split("-")[0];
       var tid = qs.get("tid") || "";
@@ -208,12 +227,14 @@
           kicker: "45 seconds",
           headline: "Any song you want, free.",
           subhead: "Even if it is not in our catalog yet. Answer six quick questions about how you practice, then tell us which song to send.",
-          finish: "Finish request", back: "Back",
+          finish: "Send request", sending: "Sending...", back: "Back",
+          reqErr: "Enter both the song and a valid email address.",
           songLbl: "Song and artist you want", songPh: "e.g. Coldplay - Sparks",
           emailLbl: "Email for your files", emailPh: "you@email.com",
-          doneTitle: "Request ready",
-          doneDesc: "We copied the details below. Send them in Whop Support Chat or by email so we can deliver your sheet music and MIDI.",
-          whopBtn: "Send in Whop Chat", mailBtn: "Send by email",
+          doneTitle: "Request sent",
+          doneDesc: "Got it. We will send your sheet music and MIDI to {email} as soon as it is ready.",
+          failDesc: "Could not reach the form automatically. We copied the details below—please paste them in Whop Support Chat.",
+          doneBtn: "Back to Don Midi", whopBtn: "Open Whop Chat",
           questions: [
             { type: "choice", q: "1 of 6 — Where are you at on piano?", opts: ["Beginner", "Intermediate", "Advanced", "Returning player"] },
             { type: "choice", q: "2 of 6 — How do you usually practice?", opts: ["Printed PDF", "Tablet PDF", "Synthesia MIDI", "Inside a DAW"] },
@@ -227,12 +248,14 @@
           kicker: "45 segundos",
           headline: "Cualquier canción, gratis.",
           subhead: "Incluso si todavía no está en nuestro catálogo. Responde seis preguntas rápidas sobre cómo practicas y dinos qué canción quieres recibir.",
-          finish: "Preparar solicitud", back: "Volver",
+          finish: "Enviar solicitud", sending: "Enviando...", back: "Volver",
+          reqErr: "Escribe la canción y un correo electrónico válido.",
           songLbl: "Canción y artista que quieres", songPh: "Ej. Coldplay - Sparks",
           emailLbl: "Tu correo para enviarla", emailPh: "tu@correo.com",
-          doneTitle: "Solicitud lista",
-          doneDesc: "Copiamos los datos abajo. Envíalos por Whop Support Chat o por correo para preparar tu partitura y MIDI.",
-          whopBtn: "Enviar por chat de Whop", mailBtn: "Enviar por correo",
+          doneTitle: "Solicitud enviada",
+          doneDesc: "Listo. Enviaremos tu partitura y MIDI a {email} apenas esté preparada.",
+          failDesc: "No pudimos enviar el formulario automático. Copiamos los datos abajo; pégalos en el chat de Whop.",
+          doneBtn: "Volver a Don Midi", whopBtn: "Abrir chat de Whop",
           questions: [
             { type: "choice", q: "1 de 6 — ¿Cuál es tu nivel en piano?", opts: ["Principiante", "Intermedio", "Avanzado", "Retomando"] },
             { type: "choice", q: "2 de 6 — ¿Cómo prefieres practicar?", opts: ["PDF impreso", "Tablet (iPad / forScore)", "MIDI en Synthesia", "En un DAW"] },
@@ -246,12 +269,14 @@
           kicker: "45 Sekunden",
           headline: "Jeder gewünschte Song, gratis.",
           subhead: "Auch wenn er noch nicht in unserem Katalog steht. Beantworte sechs kurze Fragen und nenne uns deinen Wunschsong.",
-          finish: "Anfrage vorbereiten", back: "Zurück",
+          finish: "Anfrage senden", sending: "Wird gesendet...", back: "Zurück",
+          reqErr: "Bitte Song und gültige E-Mail-Adresse eingeben.",
           songLbl: "Gewünschter Song und Künstler", songPh: "z.B. Coldplay - Sparks",
           emailLbl: "Deine E-Mail-Adresse", emailPh: "du@beispiel.de",
-          doneTitle: "Anfrage bereit",
-          doneDesc: "Wir haben die Angaben kopiert. Sende sie einfach im Whop Support Chat oder per E-Mail ab.",
-          whopBtn: "Im Whop Chat senden", mailBtn: "Per E-Mail senden",
+          doneTitle: "Anfrage gesendet",
+          doneDesc: "Erhalten. Wir senden Noten und MIDI an {email}, sobald das Arrangement fertig ist.",
+          failDesc: "Automatisches Senden fehlgeschlagen. Details kopiert – bitte im Whop Chat einfügen.",
+          doneBtn: "Zurück zu Don Midi", whopBtn: "Whop Chat öffnen",
           questions: [
             { type: "choice", q: "1 von 6 — Wie würdest du dein Klavierniveau beschreiben?", opts: ["Anfänger", "Fortgeschritten", "Sehr erfahren", "Wiedereinsteiger"] },
             { type: "choice", q: "2 von 6 — Wie übst du normalerweise?", opts: ["Gedrucktes PDF", "Tablet-PDF", "Synthesia MIDI", "In einer DAW"] },
@@ -265,12 +290,14 @@
           kicker: "45 secondes",
           headline: "N'importe quel morceau, gratuit.",
           subhead: "Même s'il n'est pas encore dans notre catalogue. Répondez à six courtes questions puis dites-nous quel titre préparer.",
-          finish: "Préparer la demande", back: "Retour",
+          finish: "Envoyer la demande", sending: "Envoi...", back: "Retour",
+          reqErr: "Indiquez le morceau et un e-mail valide.",
           songLbl: "Titre et artiste souhaités", songPh: "ex. Coldplay - Sparks",
           emailLbl: "Votre e-mail", emailPh: "vous@exemple.com",
-          doneTitle: "Demande prête",
-          doneDesc: "Les détails sont copiés ci-dessous. Envoyez-les dans le chat Whop ou par e-mail pour recevoir votre partition et MIDI.",
-          whopBtn: "Envoyer sur Whop", mailBtn: "Envoyer par e-mail",
+          doneTitle: "Demande envoyée",
+          doneDesc: "C'est noté. Nous enverrons la partition et le MIDI à {email} dès que possible.",
+          failDesc: "Envoi automatique impossible. Détails copiés : collez-les dans le chat Whop.",
+          doneBtn: "Retour à Don Midi", whopBtn: "Ouvrir le chat Whop",
           questions: [
             { type: "choice", q: "1 sur 6 — Quel est votre niveau au piano ?", opts: ["Débutant", "Intermédiaire", "Avancé", "Reprise"] },
             { type: "choice", q: "2 sur 6 — Comment pratiquez-vous le plus souvent ?", opts: ["PDF imprimé", "Tablette", "Synthesia MIDI", "Dans un DAW"] },
@@ -284,12 +311,14 @@
           kicker: "45 seconden",
           headline: "Elk nummer dat je wilt, gratis.",
           subhead: "Ook als het nog niet in onze catalogus staat. Beantwoord zes korte vragen en vertel welk nummer je wilt ontvangen.",
-          finish: "Aanvraag afronden", back: "Terug",
+          finish: "Aanvraag versturen", sending: "Versturen...", back: "Terug",
+          reqErr: "Vul een nummer en een geldig e-mailadres in.",
           songLbl: "Gewenst nummer en artiest", songPh: "bijv. Coldplay - Sparks",
           emailLbl: "Jouw e-mailadres", emailPh: "jij@voorbeeld.nl",
-          doneTitle: "Aanvraag klaar",
-          doneDesc: "We hebben je keuzes gekopieerd. Stuur ze via Whop Support Chat of per e-mail naar ons op.",
-          whopBtn: "Stuur in Whop Chat", mailBtn: "Stuur per e-mail",
+          doneTitle: "Aanvraag verzonden",
+          doneDesc: "Ontvangen. We sturen bladmuziek en MIDI naar {email} zodra het klaar is.",
+          failDesc: "Automatisch versturen mislukt. Gegevens gekopieerd: plak ze in de Whop-chat.",
+          doneBtn: "Terug naar Don Midi", whopBtn: "Open Whop-chat",
           questions: [
             { type: "choice", q: "1 van 6 — Wat is je pianoniveau?", opts: ["Beginner", "Gemiddeld", "Gevorderd", "Herintreder"] },
             { type: "choice", q: "2 van 6 — Hoe oefen je meestal?", opts: ["Geprinte PDF", "Tablet PDF", "Synthesia MIDI", "In een DAW"] },
@@ -303,12 +332,14 @@
           kicker: "45 segundos",
           headline: "Qualquer música que você quiser, grátis.",
           subhead: "Mesmo que ainda não esteja no catálogo. Responda seis perguntas rápidas e diga qual música devemos enviar.",
-          finish: "Preparar pedido", back: "Voltar",
+          finish: "Enviar pedido", sending: "Enviando...", back: "Voltar",
+          reqErr: "Preencha a música e um e-mail válido.",
           songLbl: "Música e artista que você quer", songPh: "ex. Coldplay - Sparks",
           emailLbl: "Seu e-mail", emailPh: "voce@email.com",
-          doneTitle: "Pedido pronto",
-          doneDesc: "Copiamos os detalhes abaixo. Envie no chat do Whop ou por e-mail para prepararmos sua partitura e MIDI.",
-          whopBtn: "Enviar no Chat do Whop", mailBtn: "Enviar por e-mail",
+          doneTitle: "Pedido enviado",
+          doneDesc: "Recebido. Enviaremos sua partitura e MIDI para {email} assim que ficar pronto.",
+          failDesc: "Não foi possível enviar automaticamente. Dados copiados: cole no chat do Whop.",
+          doneBtn: "Voltar para Don Midi", whopBtn: "Abrir Chat do Whop",
           questions: [
             { type: "choice", q: "1 de 6 — Qual é o seu nível no piano?", opts: ["Iniciante", "Intermediário", "Avançado", "Retomando"] },
             { type: "choice", q: "2 de 6 — Como você costuma praticar?", opts: ["PDF impresso", "Tablet", "MIDI no Synthesia", "Em uma DAW"] },
@@ -322,12 +353,14 @@
           kicker: "45 secondi",
           headline: "Qualsiasi brano vuoi, gratis.",
           subhead: "Anche se non è ancora nel nostro catalogo. Rispondi a sei brevi domande e dicci quale brano inviarti.",
-          finish: "Prepara richiesta", back: "Indietro",
+          finish: "Invia richiesta", sending: "Invio...", back: "Indietro",
+          reqErr: "Inserisci il brano e un'email valida.",
           songLbl: "Brano e artista desiderati", songPh: "es. Coldplay - Sparks",
           emailLbl: "La tua email", emailPh: "tu@esempio.it",
-          doneTitle: "Richiesta pronta",
-          doneDesc: "Abbiamo copiato i dati qui sotto. Inviali nella chat Whop o via email per ricevere spartito e MIDI.",
-          whopBtn: "Invia in Whop Chat", mailBtn: "Invia via email",
+          doneTitle: "Richiesta inviata",
+          doneDesc: "Ricevuto. Invieremo spartito e MIDI a {email} appena pronti.",
+          failDesc: "Invio automatico non riuscito. Dati copiati: incollali nella chat Whop.",
+          doneBtn: "Torna a Don Midi", whopBtn: "Apri Whop Chat",
           questions: [
             { type: "choice", q: "1 di 6 — Qual è il tuo livello al pianoforte?", opts: ["Principiante", "Intermedio", "Avanzato", "Ripresa"] },
             { type: "choice", q: "2 di 6 — Come studi di solito?", opts: ["PDF stampato", "Tablet PDF", "Synthesia MIDI", "In una DAW"] },
@@ -349,9 +382,8 @@
       document.getElementById("emailLbl").textContent = COPY.emailLbl;
       document.getElementById("emailInput").placeholder = COPY.emailPh;
       document.getElementById("doneTitle").textContent = COPY.doneTitle;
-      document.getElementById("doneDesc").textContent = COPY.doneDesc;
+      document.getElementById("doneCtaBtn").textContent = COPY.doneBtn;
       document.getElementById("whopChatBtn").textContent = COPY.whopBtn;
-      document.getElementById("claimMailBtn").textContent = COPY.mailBtn;
 
       var answers = [];
       var step = 0;
@@ -361,6 +393,7 @@
       var inputBox = document.getElementById("inputBox");
       var txtInput = document.getElementById("txtInput");
       var emailInput = document.getElementById("emailInput");
+      var errMsg = document.getElementById("errMsg");
       var nextBtn = document.getElementById("nextBtn");
       var backBtn = document.getElementById("backBtn");
 
@@ -368,6 +401,7 @@
         var total = COPY.questions.length;
         bar.style.width = (((step + 1) / total) * 100) + "%";
         backBtn.classList.toggle("hidden", step === 0);
+        errMsg.classList.add("hidden");
         var item = COPY.questions[step];
         qTitle.textContent = item.q;
         optsBox.innerHTML = "";
@@ -397,9 +431,20 @@
       }
 
       nextBtn.addEventListener("click", function () {
-        answers[step] = { text: txtInput.value.trim(), email: emailInput.value.trim() };
-        document.getElementById("quizBox").classList.add("hidden");
-        document.getElementById("doneBox").classList.remove("hidden");
+        var song = txtInput.value.trim();
+        var email = emailInput.value.trim();
+        if (!song || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errMsg.textContent = COPY.reqErr;
+          errMsg.classList.remove("hidden");
+          (!song ? txtInput : emailInput).focus();
+          return;
+        }
+        errMsg.classList.add("hidden");
+        answers[step] = { text: song, email: email };
+        nextBtn.disabled = true;
+        nextBtn.textContent = COPY.sending;
+
+        var refVal = "track=" + (tid || "n/a") + " | lang=" + lang;
         var summary = [
           "Free Song Request (Don Midi)",
           "Ref Track: " + (tid || "n/a") + " | Lang: " + lang,
@@ -408,15 +453,42 @@
           "Challenge: " + (answers[2] || ""),
           "75% Slow MIDI: " + (answers[3] || ""),
           "Style: " + (answers[4] || ""),
-          "Song Requested: " + ((answers[5] && answers[5].text) || ""),
-          "Email: " + ((answers[5] && answers[5].email) || "")
+          "Song Requested: " + song,
+          "Email: " + email
         ].join("\n");
-        document.getElementById("summaryBox").textContent = summary;
-        var subject = encodeURIComponent("Don Midi Free Song Request: " + ((answers[5] && answers[5].text) || "Any Song"));
-        document.getElementById("claimMailBtn").href = "mailto:?subject=" + subject + "&body=" + encodeURIComponent(summary);
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(summary).catch(function () {});
-        }
+
+        var body = new URLSearchParams();
+        body.set(ENTRY_IDS.refLang, refVal);
+        body.set(ENTRY_IDS.level, answers[0] || "");
+        body.set(ENTRY_IDS.practice, answers[1] || "");
+        body.set(ENTRY_IDS.challenge, answers[2] || "");
+        body.set(ENTRY_IDS.slowMidi, answers[3] || "");
+        body.set(ENTRY_IDS.style, answers[4] || "");
+        body.set(ENTRY_IDS.song, song);
+        body.set(ENTRY_IDS.email, email);
+
+        fetch(FORM_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        }).then(function () {
+          document.getElementById("quizBox").classList.add("hidden");
+          document.getElementById("doneBox").classList.remove("hidden");
+          document.getElementById("doneDesc").textContent = COPY.doneDesc.replace("{email}", email);
+          document.getElementById("summaryBox").textContent = summary;
+        }).catch(function () {
+          document.getElementById("quizBox").classList.add("hidden");
+          document.getElementById("doneBox").classList.remove("hidden");
+          document.getElementById("doneDesc").textContent = COPY.failDesc;
+          document.getElementById("summaryBox").textContent = summary;
+          document.getElementById("whopChatBtn").classList.remove("hidden");
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(summary).catch(function () {});
+          }
+        }).finally(function () {
+          nextBtn.disabled = false;
+        });
       });
 
       backBtn.addEventListener("click", function () {
