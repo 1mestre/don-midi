@@ -3,298 +3,675 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Don Midi — Piano Sheet Music &amp; MIDI</title>
+  <title>Don Midi — Sheet Music &amp; MIDI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --line: rgba(0, 0, 0, 0.08);
-      --accent: #0071e3;
-      --badge-bg: #f0f4ff;
-      --badge-ink: #0a4999;
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-2: #1c2029;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ink: #f4f4f6;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --accent: #fa4616;
+      --accent-hover: #ff5b2e;
+      --green: #22c55e;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
       min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
       background: var(--bg);
       color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .gallery-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #12151b;
+      overflow: hidden;
+    }
+    .track {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: transform 0.45s var(--ease);
+      will-change: transform;
+    }
+    .slide {
+      width: 33.333333%;
+      height: 100%;
+      flex-shrink: 0;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      -webkit-font-smoothing: antialiased;
+      background: #12151b;
     }
-    .card {
+    .slide img.cover-img {
       width: 100%;
-      max-width: 500px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.14);
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .hero {
-      background: linear-gradient(135deg, #12141a 0%, #1f2430 60%, #2a2f3d 100%);
-      color: #ffffff;
-      padding: 28px 32px 24px;
-      position: relative;
-    }
-    .kicker-row {
+    .fallback-cover {
+      width: 100%;
+      height: 100%;
+      padding: 36px 40px;
+      background: radial-gradient(circle at 80% 20%, #242937 0%, #13161e 65%);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
     }
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
-    }
-    .price-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+    .fallback-overline {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
       border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 14px;
-      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 26px;
+    .fallback-main h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 38px);
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.18;
+      line-height: 1.12;
+      color: var(--ink);
     }
-    .artist {
+    .fallback-main p {
       margin: 0;
-      font-size: 15px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
-    }
-    .body {
-      padding: 26px 32px 30px;
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 16px;
       color: var(--muted);
-      margin: 0 0 12px;
     }
-    .items {
-      list-style: none;
-      margin: 0 0 24px;
-      padding: 0;
-      display: grid;
-      gap: 12px;
+    .fallback-attrs {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d5db;
     }
-    .item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fafafa;
+
+    .slide-score-bg {
+      background: radial-gradient(circle at 50% 25%, #222632 0%, #13161d 100%);
+      padding: 18px 28px 22px;
     }
-    .icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--badge-bg);
-      color: var(--badge-ink);
+    .score-sheet-frame {
+      position: relative;
+      height: 100%;
+      max-width: 78%;
+      background: #faf9f6;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 10px 10px 26px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.72);
+    }
+    .score-sheet-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+    }
+    .score-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 24px;
+      background: linear-gradient(to top, #faf9f6 70%, rgba(250, 249, 246, 0));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    /* Slide 3: macOS Finder folder preview */
+    .slide-mac-bg {
+      background: linear-gradient(145deg, #1b202b 0%, #12151c 100%);
+      padding: 20px 32px;
+    }
+    .finder-win {
+      width: 100%;
+      height: 100%;
+      max-width: 600px;
+      background: #1e222b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.75);
+    }
+    .finder-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      background: #252a35;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .finder-dots { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .finder-dot { width: 10px; height: 10px; border-radius: 999px; }
+    .dot-red { background: #ff5f57; }
+    .dot-yel { background: #febc2e; }
+    .dot-grn { background: #28c840; }
+    .finder-title {
       font-size: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .finder-cols {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr 0.45fr;
+      padding: 6px 14px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #6b7280;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: #1b1f27;
+    }
+    .finder-list {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .finder-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr 0.45fr;
+      align-items: center;
+      padding: 6.5px 14px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+    .finder-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .finder-row.selected { background: rgba(10, 132, 255, 0.22); }
+    .f-name { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 500; }
+    .f-name span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .f-icon {
+      width: 22px;
+      height: 18px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
       flex-shrink: 0;
     }
-    .item-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 2px;
+    .ic-pdf { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .ic-xml { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .ic-mid { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .ic-jpg { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .f-kind { font-size: 11px; color: #9ca3af; }
+    .f-size { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #9ca3af; text-align: right; }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(15, 17, 21, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s var(--ease), background 0.2s ease;
     }
-    .item-desc {
-      font-size: 13px;
+    .nav-btn:hover { background: rgba(15, 17, 21, 0.92); }
+    .nav-btn:active { transform: translateY(-50%) scale(0.95); }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+    .slide-counter {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 17, 21, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .thumb-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+    .thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
-      margin: 0;
-      line-height: 1.4;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
-    .btn-primary {
+    .thumb-btn.active {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: rgba(250, 70, 22, 0.08);
+    }
+    .thumb-btn img, .thumb-mini {
+      width: 42px;
+      height: 24px;
+      border-radius: 5px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .thumb-mini {
+      background: #252a35;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      color: #9ca3af;
+    }
+
+    .details {
+      margin-top: 22px;
+      font-size: 15px;
+      color: #d1d5db;
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+    .details p { margin: 0 0 14px; }
+    .check-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .check-icon { color: var(--green); flex-shrink: 0; margin-top: 4px; }
+    .details .closing { color: var(--muted); margin-bottom: 0; }
+
+    .buy-card {
+      position: sticky;
+      top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .buy-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .price-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .buy-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 16px 22px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 999px;
-      background: var(--ink);
+      border-radius: 10px;
+      background: var(--accent);
       color: #ffffff;
       text-decoration: none;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s var(--ease);
     }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-primary:active { transform: scale(0.985); }
-    .trust {
-      margin: 14px 0 0;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
+    .buy-btn:hover { background: var(--accent-hover); }
+    .buy-btn:active { transform: scale(0.985); }
+    .powered {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--subtle);
     }
-    .error-box {
-      padding: 16px;
-      border-radius: 12px;
-      background: #fff2f0;
-      color: #9f1239;
-      font-size: 14px;
+    .err-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      font-size: 13px;
       text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 48px;
+        gap: 20px;
+      }
+      .buy-card { position: static; }
+      .slide-mac-bg { padding: 12px; }
+      .finder-cols, .finder-row { grid-template-columns: 1.5fr 0.6fr; }
+      .f-size, .finder-cols span:last-child { display: none; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <header class="hero">
-      <div class="kicker-row">
-        <span class="kicker" id="kicker">DON MIDI · PIANO BUNDLE</span>
-        <span class="price-pill" id="price">$4.99 USD</span>
+  <main class="shell">
+    <section>
+      <div class="gallery-wrap">
+        <div class="viewport">
+          <div class="track" id="track">
+            <div class="slide" id="slide-cover"></div>
+            <div class="slide slide-score-bg" id="slide-preview">
+              <div class="score-sheet-frame">
+                <img id="score-img" alt="Preview">
+                <div class="score-caption">Preview</div>
+              </div>
+            </div>
+            <div class="slide slide-mac-bg">
+              <div class="finder-win">
+                <div class="finder-bar">
+                  <div class="finder-dots">
+                    <span class="finder-dot dot-red"></span>
+                    <span class="finder-dot dot-yel"></span>
+                    <span class="finder-dot dot-grn"></span>
+                  </div>
+                  <div class="finder-title" id="finder-title">Don Midi</div>
+                </div>
+                <div class="finder-cols">
+                  <span id="col-name">Name</span>
+                  <span id="col-kind">Kind</span>
+                  <span id="col-size" style="text-align:right">Size</span>
+                </div>
+                <div class="finder-list" id="finder-list"></div>
+              </div>
+            </div>
+          </div>
+          <button class="nav-btn nav-prev" id="btn-prev" type="button" aria-label="Previous">&#8249;</button>
+          <button class="nav-btn nav-next" id="btn-next" type="button" aria-label="Next">&#8250;</button>
+          <div class="slide-counter" id="counter">1 / 3</div>
+        </div>
+        <div class="thumb-strip" id="thumb-strip">
+          <button class="thumb-btn active" id="tb0" type="button">
+            <span class="thumb-mini" id="tb0-thumb">IMG</span>
+            <span id="lbl-cover">Cover</span>
+          </button>
+          <button class="thumb-btn" id="tb1" type="button">
+            <span class="thumb-mini" id="tb1-thumb">PDF</span>
+            <span>Preview</span>
+          </button>
+          <button class="thumb-btn" id="tb2" type="button">
+            <span class="thumb-mini">ZIP</span>
+            <span id="lbl-files">Files</span>
+          </button>
+        </div>
       </div>
-      <h1 id="song-title">Piano Sheet Music &amp; MIDI</h1>
-      <p class="artist" id="song-artist">Don Midi</p>
-    </header>
-    <section class="body">
-      <p class="section-label" id="included-label">What's included in your instant download</p>
-      <ul class="items">
-        <li class="item">
-          <div class="icon">PDF</div>
-          <div>
-            <p class="item-title" id="pdf-title">Printable Piano Sheet Music</p>
-            <p class="item-desc" id="pdf-desc">Clean two-hand engraved score ready to print or read on tablet.</p>
-          </div>
-        </li>
-        <li class="item">
-          <div class="icon">XML</div>
-          <div>
-            <p class="item-title" id="xml-title">Editable MusicXML Score</p>
-            <p class="item-desc" id="xml-desc">Open &amp; transpose in MuseScore, Sibelius, Finale, or Dorico.</p>
-          </div>
-        </li>
-        <li class="item">
-          <div class="icon">MID</div>
-          <div>
-            <p class="item-title" id="mid-title">Multi-Track MIDI File</p>
-            <p class="item-desc" id="mid-desc">Piano, Vocal Melody &amp; Harmony tracks for Synthesia or your DAW.</p>
-          </div>
-        </li>
-      </ul>
-      <a class="btn-primary" id="buy-btn" href="#">Buy &amp; Download Instantly</a>
-      <p class="trust" id="trust-note">Checkout secured by Whop · Instant download link unlocked right after payment.</p>
-      <div class="error-box" id="err-box" hidden>This product link is incomplete or invalid.</div>
+
+      <div class="details">
+        <p id="desc-lead"></p>
+        <p id="desc-inc"></p>
+        <ul class="check-list" id="desc-list"></ul>
+        <p class="closing" id="desc-close"></p>
+      </div>
     </section>
+
+    <aside class="buy-card">
+      <h1 class="buy-title" id="buy-title">Piano Sheet Music &amp; MIDI</h1>
+      <div class="price-val" id="price-val">$4.99</div>
+      <a class="buy-btn" id="buy-btn" href="#">Buy now</a>
+      <div class="powered">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fa4616" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="powered-txt">Powered by <strong>Whop</strong></span>
+      </div>
+      <div class="err-msg" id="err-box" hidden>This product link is incomplete or invalid.</div>
+    </aside>
   </main>
+
   <script>
     (function () {
       const COPY = {
         en: {
-          kicker: "DON MIDI · PIANO BUNDLE",
-          included: "What's included in your instant download",
-          pdfT: "Printable Piano Sheet Music (PDF)",
-          pdfD: "Clean two-hand engraved score ready to print or read on tablet.",
-          xmlT: "Editable MusicXML Score",
-          xmlD: "Open & transpose in MuseScore, Sibelius, Finale, or Dorico.",
-          midT: "Multi-Track MIDI File",
-          midD: "Piano, Vocal Melody & Harmony tracks for Synthesia or your DAW.",
-          cta: "Get Sheet Music & MIDI",
-          trust: "Checkout secured by Whop · Instant download unlocked right after payment."
+          coverTab: "Cover",
+          filesTab: "Files",
+          colName: "Name",
+          colKind: "Kind",
+          colSize: "Size",
+          kPdf: "PDF Document",
+          kXml: "MusicXML",
+          kMid: "MIDI Audio",
+          kJpg: "JPEG Image",
+          lead: (t, a) => `Piano sheet music for “${t}” by ${a}, as heard on the Don Midi channel.`,
+          inc: "What's included:",
+          b1: "Printable sheet music score (PDF)",
+          b2: "Editable MusicXML file (works in MuseScore, Sibelius, Finale, Dorico)",
+          b3: "Multi-track MIDI file (Piano, Vocal Melody, Harmony) for Synthesia or your DAW",
+          close: "Instant digital download right after checkout. Thank you for supporting the covers!",
+          suffix: "Piano Sheet Music & MIDI",
+          cta: "Buy now",
+          powered: "Powered by",
+          packLabel: "SHEET MUSIC + MIDI PACK",
+          attrs: "Sheet Music | MusicXML | MIDI",
+          err: "This product link is incomplete or invalid.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Chords.mid",
+          fMidMelody: "05_Melody.mid"
         },
         es: {
-          kicker: "DON MIDI · PACK DE PIANO",
-          included: "Qué incluye tu descarga instantánea",
-          pdfT: "Partitura para Piano Imprimible (PDF)",
-          pdfD: "Partitura limpia a dos manos lista para imprimir o leer en tablet.",
-          xmlT: "Archivo MusicXML Editable",
-          xmlD: "Abre y transporta la tonalidad en MuseScore, Sibelius, Finale o Dorico.",
-          midT: "Archivo MIDI Multipista",
-          midD: "Pistas de piano, melodía vocal y armonía listas para Synthesia o tu DAW.",
-          cta: "Comprar Partitura y MIDI",
-          trust: "Pago seguro con Whop · Descarga directa disponible al instante tras pagar."
+          coverTab: "Portada",
+          filesTab: "Archivos",
+          colName: "Nombre",
+          colKind: "Clase",
+          colSize: "Tamaño",
+          kPdf: "Documento PDF",
+          kXml: "MusicXML",
+          kMid: "Archivo MIDI",
+          kJpg: "Imagen JPEG",
+          lead: (t, a) => `Partitura de piano para «${t}» de ${a}, tal como se escucha en el canal Don Midi.`,
+          inc: "Qué incluye:",
+          b1: "Partitura para piano imprimible (PDF)",
+          b2: "Archivo MusicXML editable (compatible con MuseScore, Sibelius, Finale y Dorico)",
+          b3: "Archivo MIDI multipista (Piano, Melodía Vocal y Armonía) para Synthesia o tu DAW",
+          close: "Descarga digital instantánea justo después del pago. ¡Gracias por apoyar los covers!",
+          suffix: "Partitura Piano & MIDI",
+          cta: "Comprar ahora",
+          powered: "Procesado por",
+          packLabel: "PARTITURA + PACK MIDI",
+          attrs: "Partitura | MusicXML | MIDI",
+          err: "El enlace del producto está incompleto o no es válido.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Acordes.mid",
+          fMidMelody: "05_Melodia.mid"
         },
         pt: {
-          kicker: "DON MIDI · PACOTE PIANO",
-          included: "O que está incluído no download imediato",
-          pdfT: "Partitura de Piano em PDF",
-          pdfD: "Partitura limpa para duas mãos pronta para imprimir ou ler no tablet.",
-          xmlT: "MusicXML Editável",
-          xmlD: "Abra e transponha no MuseScore, Sibelius, Finale ou Dorico.",
-          midT: "Arquivo MIDI Multipista",
-          midD: "Faixas de piano, melodia vocal e harmonia para Synthesia ou DAW.",
-          cta: "Baixar Partitura e MIDI",
-          trust: "Pagamento seguro via Whop · Download liberado na hora após o pagamento."
+          coverTab: "Capa",
+          filesTab: "Arquivos",
+          colName: "Nome",
+          colKind: "Tipo",
+          colSize: "Tamanho",
+          kPdf: "Documento PDF",
+          kXml: "MusicXML",
+          kMid: "Áudio MIDI",
+          kJpg: "Imagem JPEG",
+          lead: (t, a) => `Partitura de piano para “${t}” de ${a}, como ouvida no canal Don Midi.`,
+          inc: "O que está incluído:",
+          b1: "Partitura imprimível para piano (PDF)",
+          b2: "Arquivo MusicXML editável (MuseScore, Sibelius, Finale, Dorico)",
+          b3: "Arquivo MIDI multipista (Piano, Melodia Vocal, Harmonia) para Synthesia ou DAW",
+          close: "Download digital imediato logo após o pagamento. Obrigado por apoiar os covers!",
+          suffix: "Partitura Piano & MIDI",
+          cta: "Comprar agora",
+          powered: "Powered by",
+          packLabel: "PARTITURA + PACK MIDI",
+          attrs: "Partitura | MusicXML | MIDI",
+          err: "Este link do produto está incompleto ou inválido.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Acordes.mid",
+          fMidMelody: "05_Melodia.mid"
         },
         fr: {
-          kicker: "DON MIDI · PACK PIANO",
-          included: "Ce qui est inclus dans votre téléchargement",
-          pdfT: "Partition Piano Imprimable (PDF)",
-          pdfD: "Partition claire à deux mains prête à imprimer ou lire sur tablette.",
-          xmlT: "Fichier MusicXML Éditable",
-          xmlD: "Ouvrez et transposez dans MuseScore, Sibelius, Finale ou Dorico.",
-          midT: "Fichier MIDI Multipiste",
-          midD: "Pistes piano, mélodie vocale et harmonie pour Synthesia ou votre DAW.",
-          cta: "Obtenir Partition & MIDI",
-          trust: "Paiement sécurisé par Whop · Téléchargement immédiat après confirmation."
+          coverTab: "Pochette",
+          filesTab: "Fichiers",
+          colName: "Nom",
+          colKind: "Type",
+          colSize: "Taille",
+          kPdf: "Document PDF",
+          kXml: "MusicXML",
+          kMid: "Audio MIDI",
+          kJpg: "Image JPEG",
+          lead: (t, a) => `Partition de piano pour « ${t} » par ${a}, entendue sur la chaîne Don Midi.`,
+          inc: "Inclus dans ce pack :",
+          b1: "Partition de piano imprimable (PDF)",
+          b2: "Fichier MusicXML éditable (MuseScore, Sibelius, Finale, Dorico)",
+          b3: "Fichier MIDI multipiste (Piano, Mélodie vocale, Harmonie) pour Synthesia ou DAW",
+          close: "Téléchargement numérique immédiat après paiement. Merci de soutenir les reprises !",
+          suffix: "Partition Piano & MIDI",
+          cta: "Acheter maintenant",
+          powered: "Propulsé par",
+          packLabel: "PARTITION + PACK MIDI",
+          attrs: "Partition | MusicXML | MIDI",
+          err: "Ce lien produit est incomplet ou invalide.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Accords.mid",
+          fMidMelody: "05_Melodie.mid"
         },
         de: {
-          kicker: "DON MIDI · PIANO-PAKET",
-          included: "Das ist in deinem Sofort-Download enthalten",
-          pdfT: "Druckbare Klaviernoten (PDF)",
-          pdfD: "Saubere zweihändige Partitur zum Drucken oder für dein Tablet.",
-          xmlT: "Bearbeitbare MusicXML-Datei",
-          xmlD: "Öffnen & transponieren in MuseScore, Sibelius, Finale oder Dorico.",
-          midT: "Mehrspur-MIDI-Datei",
-          midD: "Klavier-, Gesangsmelodie- und Harmoniespuren für Synthesia & DAW.",
-          cta: "Noten & MIDI herunterladen",
-          trust: "Sicherer Checkout über Whop · Sofortiger Download direkt nach Zahlung."
+          coverTab: "Cover",
+          filesTab: "Dateien",
+          colName: "Name",
+          colKind: "Art",
+          colSize: "Größe",
+          kPdf: "PDF-Dokument",
+          kXml: "MusicXML",
+          kMid: "MIDI-Audio",
+          kJpg: "JPEG-Bild",
+          lead: (t, a) => `Klaviernoten für „${t}“ von ${a}, bekannt vom Don Midi Kanal.`,
+          inc: "Was enthalten ist:",
+          b1: "Druckbare Klaviernoten (PDF)",
+          b2: "Bearbeitbare MusicXML-Datei (MuseScore, Sibelius, Finale, Dorico)",
+          b3: "Mehrspur-MIDI-Datei (Klavier, Gesangsmelodie, Harmonie) für Synthesia oder DAW",
+          close: "Sofortiger digitaler Download direkt nach dem Kauf. Danke für deine Unterstützung!",
+          suffix: "Klaviernoten & MIDI",
+          cta: "Jetzt kaufen",
+          powered: "Powered by",
+          packLabel: "NOTEN + MIDI PAKET",
+          attrs: "Noten | MusicXML | MIDI",
+          err: "Dieser Produktlink ist unvollständig oder ungültig.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Akkorde.mid",
+          fMidMelody: "05_Melodie.mid"
         },
         it: {
-          kicker: "DON MIDI · PACCHETTO PIANO",
-          included: "Cosa include il download immediato",
-          pdfT: "Spartito Piano Stampabile (PDF)",
-          pdfD: "Spartito pulito a due mani pronto per la stampa o tablet.",
-          xmlT: "File MusicXML Modificabile",
-          xmlD: "Apri e trasponi in MuseScore, Sibelius, Finale o Dorico.",
-          midT: "File MIDI Multitraccia",
-          midD: "Tracce di piano, melodia vocale e armonia per Synthesia o DAW.",
-          cta: "Ottieni Spartito e MIDI",
-          trust: "Pagamento sicuro tramite Whop · Download immediato dopo l'acquisto."
+          coverTab: "Copertina",
+          filesTab: "File",
+          colName: "Nome",
+          colKind: "Tipo",
+          colSize: "Dim.",
+          kPdf: "Documento PDF",
+          kXml: "MusicXML",
+          kMid: "Audio MIDI",
+          kJpg: "Immagine JPEG",
+          lead: (t, a) => `Spartito per pianoforte di “${t}” di ${a}, dal canale Don Midi.`,
+          inc: "Cosa include:",
+          b1: "Spartito stampabile per pianoforte (PDF)",
+          b2: "File MusicXML modificabile (MuseScore, Sibelius, Finale, Dorico)",
+          b3: "File MIDI multitraccia (Pianoforte, Melodia Vocale, Armonia) per Synthesia o DAW",
+          close: "Download digitale immediato dopo l'acquisto. Grazie per supportare le cover!",
+          suffix: "Spartito Piano & MIDI",
+          cta: "Acquista ora",
+          powered: "Powered by",
+          packLabel: "SPARTITO + PACK MIDI",
+          attrs: "Spartito | MusicXML | MIDI",
+          err: "Questo link del prodotto è incompleto o non valido.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Accordi.mid",
+          fMidMelody: "05_Melodia.mid"
         },
         nl: {
-          kicker: "DON MIDI · PIANO BUNDEL",
-          included: "Dit zit in je directe download",
-          pdfT: "Afdrukbare Pianopartituur (PDF)",
-          pdfD: "Overzichtelijke tweehandige bladmuziek voor print of tablet.",
-          xmlT: "Bewerkbaar MusicXML-bestand",
-          xmlD: "Open en transponeer in MuseScore, Sibelius, Finale of Dorico.",
-          midT: "Meersporen MIDI-bestand",
-          midD: "Piano-, zangmelodie- en harmoniesporen voor Synthesia of DAW.",
-          cta: "Bladmuziek & MIDI ophalen",
-          trust: "Veilig afrekenen via Whop · Direct downloaden na betaling."
+          coverTab: "Omslag",
+          filesTab: "Bestanden",
+          colName: "Naam",
+          colKind: "Soort",
+          colSize: "Grootte",
+          kPdf: "PDF-document",
+          kXml: "MusicXML",
+          kMid: "MIDI-audio",
+          kJpg: "JPEG-afbeelding",
+          lead: (t, a) => `Pianobladmuziek voor “${t}” van ${a}, zoals te horen op Don Midi.`,
+          inc: "Inbegrepen:",
+          b1: "Afdrukbare pianopartituur (PDF)",
+          b2: "Bewerkbaar MusicXML-bestand (MuseScore, Sibelius, Finale, Dorico)",
+          b3: "Meersporen MIDI-bestand (Piano, Zangmelodie, Harmonie) voor Synthesia of DAW",
+          close: "Directe digitale download meteen na betaling. Bedankt voor je steun!",
+          suffix: "Bladmuziek & MIDI",
+          cta: "Nu kopen",
+          powered: "Powered by",
+          packLabel: "BLADMUZIEK + MIDI PACK",
+          attrs: "Bladmuziek | MusicXML | MIDI",
+          err: "Deze productlink is onvolledig of ongeldig.",
+          fMidPiano: "01_Piano.mid",
+          fMidChords: "04_Akkoorden.mid",
+          fMidMelody: "05_Melodie.mid"
         }
       };
 
@@ -302,41 +679,139 @@
       const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
       const params = new URLSearchParams(rawSearch || rawHash);
       const cid = (params.get("c") || "").trim();
-      const title = (params.get("t") || "").trim();
-      const artist = (params.get("a") || "").trim();
+      const title = (params.get("t") || "").trim() || "Piano Sheet Music";
+      const artist = (params.get("a") || "").trim() || "Don Midi";
       const langRaw = (params.get("l") || "en").trim().toLowerCase().split(/[-_]/)[0];
       const priceNum = parseFloat((params.get("p") || "4.99").trim());
-      const priceText = Number.isFinite(priceNum) && priceNum > 0 ? `$${priceNum.toFixed(2)} USD` : "$4.99 USD";
+      const priceText = Number.isFinite(priceNum) && priceNum > 0 ? `$${priceNum.toFixed(2)}` : "$4.99";
+      const cvRef = (params.get("cv") || "").trim();
+      const scRef = (params.get("sc") || "").trim();
       const t = COPY[langRaw] || COPY.en;
+      const cdnRe = /^\d{4}-\d{2}-\d{2}\/[a-f0-9-]+$/i;
+      const cdnBase = "https://assets-2-prod.whop.com/public/uploads/";
+      const coverUrl = cdnRe.test(cvRef) ? `${cdnBase}${cvRef}` : "";
+      const scoreUrl = cdnRe.test(scRef) ? `${cdnBase}${scRef}` : "";
 
       document.documentElement.lang = COPY[langRaw] ? langRaw : "en";
-      document.getElementById("kicker").textContent = t.kicker;
-      document.getElementById("price").textContent = priceText;
-      if (title) {
-        document.getElementById("song-title").textContent = title;
-        document.title = `${title}${artist ? " — " + artist : ""} | Don Midi`;
-      }
-      if (artist) {
-        document.getElementById("song-artist").textContent = artist;
-      }
-      document.getElementById("included-label").textContent = t.included;
-      document.getElementById("pdf-title").textContent = t.pdfT;
-      document.getElementById("pdf-desc").textContent = t.pdfD;
-      document.getElementById("xml-title").textContent = t.xmlT;
-      document.getElementById("xml-desc").textContent = t.xmlD;
-      document.getElementById("mid-title").textContent = t.midT;
-      document.getElementById("mid-desc").textContent = t.midD;
-      document.getElementById("trust-note").textContent = t.trust;
+      document.title = `${artist} - ${title} (${t.suffix})`;
 
+      const slideCover = document.getElementById("slide-cover");
+      const tb0 = document.getElementById("tb0");
+      if (coverUrl) {
+        const img = document.createElement("img");
+        img.className = "cover-img";
+        img.src = coverUrl;
+        img.alt = title;
+        slideCover.appendChild(img);
+        const mini = document.createElement("img");
+        mini.src = coverUrl;
+        mini.alt = t.coverTab;
+        document.getElementById("tb0-thumb").replaceWith(mini);
+      } else {
+        slideCover.innerHTML = `<div class="fallback-cover"><span class="fallback-overline"></span><div class="fallback-main"><h2></h2><p></p></div><div class="fallback-attrs"></div></div>`;
+        slideCover.querySelector(".fallback-overline").textContent = t.packLabel;
+        slideCover.querySelector("h2").textContent = title;
+        slideCover.querySelector("p").textContent = artist;
+        slideCover.querySelector(".fallback-attrs").textContent = t.attrs;
+      }
+
+      const slidesOrder = [];
+      slidesOrder.push({ id: "tb0", idx: 0 });
+      const slidePreviewEl = document.getElementById("slide-preview");
+      const tb1 = document.getElementById("tb1");
+      if (scoreUrl) {
+        document.getElementById("score-img").src = scoreUrl;
+        const mini2 = document.createElement("img");
+        mini2.src = scoreUrl;
+        mini2.alt = "Preview";
+        document.getElementById("tb1-thumb").replaceWith(mini2);
+        slidesOrder.push({ id: "tb1", idx: 1 });
+      } else {
+        slidePreviewEl.style.display = "none";
+        tb1.style.display = "none";
+      }
+      slidesOrder.push({ id: "tb2", idx: 2 });
+
+      document.getElementById("lbl-cover").textContent = t.coverTab;
+      document.getElementById("lbl-files").textContent = t.filesTab;
+      document.getElementById("finder-title").textContent = `${artist} - ${title}`;
+      document.getElementById("col-name").textContent = t.colName;
+      document.getElementById("col-kind").textContent = t.colKind;
+      document.getElementById("col-size").textContent = t.colSize;
+
+      const files = [
+        { cls: "ic-pdf", tag: "PDF", name: "Sheet_Score.pdf", kind: t.kPdf, size: "412 KB", sel: true },
+        { cls: "ic-xml", tag: "XML", name: "Sheet_Score.musicxml", kind: t.kXml, size: "184 KB" },
+        { cls: "ic-mid", tag: "MID", name: t.fMidPiano, kind: t.kMid, size: "28 KB" },
+        { cls: "ic-mid", tag: "MID", name: t.fMidChords, kind: t.kMid, size: "14 KB" },
+        { cls: "ic-mid", tag: "MID", name: t.fMidMelody, kind: t.kMid, size: "12 KB" },
+        { cls: "ic-jpg", tag: "JPG", name: "Cover_Art.jpg", kind: t.kJpg, size: "240 KB" }
+      ];
+      const fList = document.getElementById("finder-list");
+      files.forEach((f) => {
+        const row = document.createElement("div");
+        row.className = "finder-row" + (f.sel ? " selected" : "");
+        row.innerHTML = `<div class="f-name"><span class="f-icon ${f.cls}">${f.tag}</span><span></span></div><div class="f-kind"></div><div class="f-size"></div>`;
+        row.querySelector(".f-name span:last-child").textContent = f.name;
+        row.querySelector(".f-kind").textContent = f.kind;
+        row.querySelector(".f-size").textContent = f.size;
+        fList.appendChild(row);
+      });
+
+      document.getElementById("desc-lead").textContent = t.lead(title, artist);
+      document.getElementById("desc-inc").textContent = t.inc;
+      const dList = document.getElementById("desc-list");
+      [t.b1, t.b2, t.b3].forEach((txt) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span></span>`;
+        li.querySelector("span").textContent = txt;
+        dList.appendChild(li);
+      });
+      document.getElementById("desc-close").textContent = t.close;
+
+      document.getElementById("buy-title").textContent = `${artist} - ${title} (${t.suffix})`;
+      document.getElementById("price-val").textContent = priceText;
       const buyBtn = document.getElementById("buy-btn");
+      buyBtn.textContent = t.cta;
+      document.getElementById("powered-txt").innerHTML = `${t.powered} <strong>Whop</strong>`;
       const errBox = document.getElementById("err-box");
+      errBox.textContent = t.err;
       if (/^ch_[A-Za-z0-9]+$/.test(cid)) {
         buyBtn.href = `https://whop.com/checkout/${encodeURIComponent(cid)}/`;
-        buyBtn.textContent = `${t.cta} · ${priceText}`;
       } else {
         buyBtn.hidden = true;
         errBox.hidden = false;
       }
+
+      const track = document.getElementById("track");
+      const counter = document.getElementById("counter");
+      const activeCount = slidesOrder.length;
+      if (activeCount === 2) {
+        track.style.width = "200%";
+        document.querySelectorAll(".slide").forEach((s) => {
+          if (s.style.display !== "none") s.style.width = "50%";
+        });
+      }
+      let pos = 0;
+      function goPos(nextPos) {
+        pos = ((nextPos % activeCount) + activeCount) % activeCount;
+        const pct = activeCount === 2 ? pos * 50 : pos * 33.333333;
+        track.style.transform = `translateX(-${pct}%)`;
+        counter.textContent = `${pos + 1} / ${activeCount}`;
+        slidesOrder.forEach((s, i) => {
+          document.getElementById(s.id).classList.toggle("active", i === pos);
+        });
+      }
+      slidesOrder.forEach((s, i) => {
+        document.getElementById(s.id).addEventListener("click", () => goPos(i));
+      });
+      document.getElementById("btn-prev").addEventListener("click", () => goPos(pos - 1));
+      document.getElementById("btn-next").addEventListener("click", () => goPos(pos + 1));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goPos(pos + 1);
+        if (e.key === "ArrowLeft") goPos(pos - 1);
+      });
+      goPos(0);
     })();
   </script>
 </body>
