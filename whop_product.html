@@ -687,7 +687,7 @@
       const cvRef = (params.get("cv") || "").trim();
       const scRef = (params.get("sc") || "").trim();
       const t = COPY[langRaw] || COPY.en;
-      const cdnRe = /^\d{4}-\d{2}-\d{2}\/[a-f0-9-]+$/i;
+      const cdnRe = /^\d{4}-\d{2}-\d{2}\/[a-f0-9-]+(?:\/[A-Za-z0-9_.-]+)?$/i;
       const cdnBase = "https://assets-2-prod.whop.com/public/uploads/";
       const coverUrl = cdnRe.test(cvRef) ? `${cdnBase}${cvRef}` : "";
       const scoreUrl = cdnRe.test(scRef) ? `${cdnBase}${scRef}` : "";
