@@ -114,10 +114,10 @@
 
     /* Split-Screen Asymmetric Hero */
     .hero {
-      min-height: calc(100dvh - 64px);
+      min-height: min(calc(100dvh - 64px), 760px);
       display: flex;
       align-items: center;
-      padding: 48px 0 64px;
+      padding: 48px 0 56px;
     }
     .hero-grid {
       display: grid;
@@ -407,9 +407,9 @@
       color: var(--muted);
     }
     .stage-art {
-      width: 96px;
-      height: 96px;
-      border-radius: 14px;
+      width: 124px;
+      height: 82px;
+      border-radius: 12px;
       background: #1C2230;
       border: 1px solid rgba(255, 255, 255, 0.14);
       overflow: hidden;
@@ -598,9 +598,9 @@
     }
     .song-row:active { transform: translateY(0) scale(0.99); }
     .thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
+      width: 72px;
+      height: 48px;
+      border-radius: 9px;
       background: #1B2130;
       border: 1px solid var(--border);
       overflow: hidden;
