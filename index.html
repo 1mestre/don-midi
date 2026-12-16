@@ -1,1 +1,1122 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Don Midi — Sheet Music & MIDI</title><meta http-equiv="refresh" content="0;url=https://whop.com/don-midi/"></head><body><a href="https://whop.com/don-midi/">Don Midi Storefront</a> · <a href="./survey.html">Free Song Request</a></body></html>
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Don Midi — Piano Sheet Music &amp; MIDI</title>
+  <meta name="description" content="Search playable two-hand piano MIDI files, printable PDF sheet music, and editable MusicXML scores from Don Midi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #12161F;
+      --surface-2: #181D28;
+      --surface-glass: rgba(11, 13, 18, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #F5F5F7;
+      --muted: #A1A7B3;
+      --subtle: #6B7280;
+      --sky: #60A5FA;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(900px 520px at 82% -10%, rgba(96, 165, 250, 0.09), transparent 62%),
+        radial-gradient(760px 460px at 14% 8%, rgba(245, 158, 11, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Sticky Liquid Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav a {
+      transition: color 0.2s var(--ease);
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: var(--ink) !important;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .nav-cta:hover { background: rgba(255, 255, 255, 0.11); }
+    .nav-cta:active { transform: scale(0.98); }
+
+    /* Split-Screen Asymmetric Hero */
+    .hero {
+      min-height: calc(100dvh - 64px);
+      display: flex;
+      align-items: center;
+      padding: 48px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(34px, 4.3vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      color: var(--ink);
+      max-width: 15ch;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    /* Command Search Input */
+    .search-block {
+      position: relative;
+      max-width: 560px;
+      z-index: 25;
+    }
+    .search-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 6px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px -20px rgba(0, 0, 0, 0.7);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .search-shell:focus-within {
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 52px -18px rgba(0, 0, 0, 0.8);
+    }
+    .search-icon { color: var(--subtle); flex-shrink: 0; }
+    .search-input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 10px 0;
+    }
+    .search-input::placeholder { color: var(--subtle); }
+    .kbd-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--subtle);
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .clear-btn {
+      display: none;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .clear-btn.show { display: inline-flex; }
+
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #141923;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .search-dropdown.open { display: block; }
+    .drop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.16s var(--ease);
+    }
+    .drop-item:last-child { border-bottom: 0; }
+    .drop-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .drop-meta { min-width: 0; }
+    .drop-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drop-artist {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drop-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--amber);
+    }
+    .drop-empty {
+      padding: 18px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #0B0D12;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.2s var(--ease), filter 0.2s var(--ease);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.09); }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .hero-stats {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .stat-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Right Hero Stage: Don Midi Thumbnail DNA + Interactive Keyboard */
+    .stage-frame {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(165deg, #161B26 0%, #0E1118 65%);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 36px 80px -28px rgba(0, 0, 0, 0.88);
+      overflow: hidden;
+      aspect-ratio: 16 / 10.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stage-top {
+      position: relative;
+      z-index: 3;
+      padding: 26px 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .stage-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+    .stage-artist {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stage-title {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+    .stage-sub {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stage-art {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      background: #1C2230;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.8);
+      display: grid;
+      place-items: center;
+    }
+    .stage-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stage-open {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    /* Animated Visualizer Beams + Studio Piano Keyboard */
+    .stage-visual {
+      position: relative;
+      height: 142px;
+      margin-top: auto;
+    }
+    .beams {
+      position: absolute;
+      inset: 0 0 84px 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .beam {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      border-radius: 6px 6px 0 0;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: fallNote 4.8s var(--ease) infinite;
+    }
+    .beam.sky {
+      background: linear-gradient(to bottom, rgba(96, 165, 250, 0), rgba(96, 165, 250, 0.72));
+      box-shadow: 0 0 18px rgba(96, 165, 250, 0.25);
+    }
+    .beam.amber {
+      background: linear-gradient(to bottom, rgba(245, 158, 11, 0), rgba(245, 158, 11, 0.78));
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+    }
+    @keyframes fallNote {
+      0% { transform: translateY(-48px) scaleY(0.8); opacity: 0; }
+      25% { opacity: 0.92; }
+      75% { opacity: 0.92; }
+      100% { transform: translateY(10px) scaleY(1.02); opacity: 0; }
+    }
+
+    .keyboard {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 86px;
+      border-top: 2px solid #2A191B;
+      background: #14171F;
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 2px;
+      padding: 2px 2px 0;
+    }
+    .wkey {
+      position: relative;
+      background: linear-gradient(to bottom, #EAE7DF 0%, #FAF8F4 85%, #DFDBD1 100%);
+      border-radius: 0 0 5px 5px;
+      transition: filter 0.3s var(--ease);
+    }
+    .wkey.hit-sky {
+      background: linear-gradient(to bottom, #93C5FD 0%, #DBEAFE 82%, #BFDBFE 100%);
+    }
+    .wkey.hit-amber {
+      background: linear-gradient(to bottom, #FBBF24 0%, #FEF3C7 82%, #FDE68A 100%);
+    }
+    .bkey {
+      position: absolute;
+      top: 0;
+      width: 58%;
+      height: 58%;
+      right: -30%;
+      z-index: 2;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(to bottom, #1B1F29 0%, #0E1117 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      padding: 56px 0 96px;
+      border-top: 1px solid var(--border);
+    }
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .catalog-head h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .catalog-head p {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .count-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lang-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .lang-pill:hover { color: var(--ink); border-color: var(--border-strong); }
+    .lang-pill.active {
+      background: var(--ink);
+      color: #0B0D12;
+      border-color: var(--ink);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .song-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .song-row:hover {
+      transform: translateY(-2px);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+    .song-row:active { transform: translateY(0) scale(0.99); }
+    .thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: #1B2130;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .song-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .song-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-artist {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .song-price {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .song-lang {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    /* Loading Skeletons & Empty State */
+    .skel {
+      height: 78px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--surface) 25%, #1A202D 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      border: 1px solid var(--border);
+      animation: shimmer 1.4s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .empty-box {
+      padding: 40px 24px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .empty-box h3 { margin: 0 0 8px; font-size: 18px; }
+    .empty-box p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .load-more-wrap {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--subtle);
+      font-size: 13px;
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .foot-links a:hover { color: var(--ink); }
+
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { min-height: auto; padding-top: 36px; }
+    }
+    @media (max-width: 767px) {
+      .container { padding-left: 16px; padding-right: 16px; }
+      .nav-hide { display: none; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .stage-art { width: 72px; height: 72px; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="#F5F5F7" stroke-width="1.5"/>
+            <path d="M5.5 2.5V9M10.5 2.5V9" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8 9V13.5" stroke="#60A5FA" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Don Midi</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#catalog">Catalog</a>
+        <a class="nav-hide" href="./survey.html">Request a Song</a>
+        <a class="nav-cta" href="https://whop.com/don-midi/" target="_blank" rel="noopener">All-Access Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge">8,800+ PIANO ARRANGEMENTS</span>
+          </div>
+          <h1>Every piano cover from the channel, ready to play.</h1>
+          <p class="hero-sub">
+            Find any arrangement from the Don Midi YouTube channels. Every download comes with a playable two-hand MIDI file, printable PDF sheet music, and an editable MusicXML score.
+          </p>
+
+          <div class="search-block">
+            <label class="search-label" for="hero-search">Search song or artist</label>
+            <div class="search-shell">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input id="hero-search" class="search-input" type="search" autocomplete="off" placeholder="Try Billie Eilish, Coldplay, Yorushika...">
+              <button id="clear-btn" class="clear-btn" type="button" aria-label="Clear search">Clear</button>
+              <span class="kbd-hint" aria-hidden="true">/</span>
+            </div>
+            <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Search results"></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#catalog">
+              <span>Browse full catalog</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn-secondary" href="./survey.html">Request a song</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num" id="stat-songs">--</div>
+              <div class="stat-label">Published covers</div>
+            </div>
+            <div>
+              <div class="stat-num">MIDI + PDF + XML</div>
+              <div class="stat-label">Included in every ZIP</div>
+            </div>
+            <div>
+              <div class="stat-num">Instant</div>
+              <div class="stat-label">Download + email backup</div>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-label="Featured arrangement preview">
+          <a id="stage-link" class="stage-frame" href="#catalog">
+            <div class="stage-top">
+              <div>
+                <div class="stage-label">EASY PIANO COVER · VISUALIZER</div>
+                <div class="stage-artist" id="stage-artist">DON MIDI</div>
+                <div class="stage-title" id="stage-title">Loading catalog</div>
+                <div class="stage-sub" id="stage-sub">Two-hand MIDI · Sheet PDF · MusicXML</div>
+                <div class="stage-open">
+                  <span>Open sheet &amp; MIDI</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="stage-art" id="stage-art">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A1A7B3" stroke-width="1.5" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <div class="stage-visual" aria-hidden="true">
+              <div class="beams">
+                <div class="beam sky" style="left: 11%; height: 44px; animation-delay: 0s;"></div>
+                <div class="beam sky" style="left: 25%; height: 54px; animation-delay: 0.9s;"></div>
+                <div class="beam sky" style="left: 39%; height: 38px; animation-delay: 2.1s;"></div>
+                <div class="beam amber" style="left: 61%; height: 52px; animation-delay: 0.4s;"></div>
+                <div class="beam amber" style="left: 75%; height: 42px; animation-delay: 1.5s;"></div>
+                <div class="beam amber" style="left: 88%; height: 50px; animation-delay: 2.7s;"></div>
+              </div>
+              <div class="keyboard">
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey hit-sky"><span class="bkey"></span></div>
+                <div class="wkey"></div>
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey hit-sky"><span class="bkey"></span></div>
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey"></div>
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey hit-amber"><span class="bkey"></span></div>
+                <div class="wkey"></div>
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey hit-amber"><span class="bkey"></span></div>
+                <div class="wkey"><span class="bkey"></span></div>
+                <div class="wkey"></div>
+              </div>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-head">
+          <div>
+            <h2>Full Catalog</h2>
+            <p>Pick any arrangement to inspect preview pages and grab the MIDI + PDF bundle.</p>
+          </div>
+          <div class="count-pill" id="catalog-count">Loading catalog...</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="lang-pills" id="lang-pills" role="tablist" aria-label="Filter by language">
+            <button class="lang-pill active" type="button" data-lang="all">All</button>
+            <button class="lang-pill" type="button" data-lang="en">English</button>
+            <button class="lang-pill" type="button" data-lang="es">Español</button>
+            <button class="lang-pill" type="button" data-lang="de">Deutsch</button>
+            <button class="lang-pill" type="button" data-lang="fr">Français</button>
+            <button class="lang-pill" type="button" data-lang="ko">한국어</button>
+            <button class="lang-pill" type="button" data-lang="ja">日本語</button>
+            <button class="lang-pill" type="button" data-lang="nl">Nederlands</button>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="cat-grid">
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
+
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button id="load-more-btn" class="btn-secondary" type="button">Load more songs</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Don Midi · Piano Sheet Music &amp; MIDI</div>
+      <div class="foot-links">
+        <a href="https://whop.com/don-midi/" target="_blank" rel="noopener">Whop Store</a>
+        <a href="./survey.html">Request a Song</a>
+        <a href="https://www.youtube.com/@DonMidiPiano" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 48;
+      let allItems = [];
+      let filteredItems = [];
+      let shown = PAGE_SIZE;
+      let activeLang = "all";
+      let query = "";
+
+      const searchEl = document.getElementById("hero-search");
+      const clearBtn = document.getElementById("clear-btn");
+      const dropEl = document.getElementById("search-dropdown");
+      const gridEl = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count");
+      const loadWrap = document.getElementById("load-more-wrap");
+      const loadBtn = document.getElementById("load-more-btn");
+      const pillsEl = document.getElementById("lang-pills");
+
+      function songUrl(item) {
+        if (item.c) {
+          const p = new URLSearchParams({
+            c: item.c,
+            t: item.t || "",
+            a: item.a || "",
+            l: item.l || "en",
+            p: item.p || "6.99"
+          });
+          if (item.cv) p.set("cv", item.cv);
+          if (item.sc) p.set("sc", item.sc);
+          return "./whop_product.html?" + p.toString();
+        }
+        return "https://whop.com/don-midi/" + encodeURIComponent(item.pid) + "/";
+      }
+
+      function coverUrl(cv) {
+        if (!cv) return "";
+        const raw = "https://assets-2-prod.whop.com/public/uploads/" + cv;
+        return "https://img-v2-prod.whop.com/unsafe/rs:fit:240/plain/" + raw;
+      }
+
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function setStage(item) {
+        if (!item) return;
+        document.getElementById("stage-artist").textContent = (item.a || "Don Midi").toUpperCase();
+        document.getElementById("stage-title").textContent = item.t || "Piano Cover";
+        document.getElementById("stage-link").href = songUrl(item);
+        const art = document.getElementById("stage-art");
+        const imgSrc = coverUrl(item.cv);
+        if (imgSrc) {
+          art.innerHTML = '<img src="' + esc(imgSrc) + '" alt="' + esc(item.t) + '" loading="lazy">';
+        } else {
+          art.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A1A7B3" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>';
+        }
+      }
+
+      function applyFilter() {
+        const q = query.trim().toLowerCase();
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        filteredItems = allItems.filter(function (it) {
+          if (activeLang !== "all" && (it.l || "en").toLowerCase() !== activeLang) return false;
+          if (!terms.length) return true;
+          const hay = ((it.t || "") + " " + (it.a || "")).toLowerCase();
+          for (let i = 0; i < terms.length; i++) {
+            if (hay.indexOf(terms[i]) === -1) return false;
+          }
+          return true;
+        });
+        shown = PAGE_SIZE;
+        renderCatalog();
+        renderDropdown();
+      }
+
+      function renderDropdown() {
+        const q = query.trim();
+        clearBtn.classList.toggle("show", q.length > 0);
+        if (!q) {
+          dropEl.classList.remove("open");
+          dropEl.innerHTML = "";
+          return;
+        }
+        const top = filteredItems.slice(0, 7);
+        if (!top.length) {
+          dropEl.innerHTML =
+            '<div class="drop-empty"><span>No match found for "' + esc(q) + '".</span>' +
+            '<a class="nav-cta" href="./survey.html">Request this song</a></div>';
+          dropEl.classList.add("open");
+          return;
+        }
+        dropEl.innerHTML = top.map(function (it) {
+          return (
+            '<a class="drop-item" href="' + esc(songUrl(it)) + '">' +
+              '<div class="drop-meta">' +
+                '<div class="drop-title">' + esc(it.t) + '</div>' +
+                '<div class="drop-artist">' + esc(it.a || "Don Midi") + '</div>' +
+              '</div>' +
+              '<div class="drop-right"><span>$' + esc(it.p || "6.99") + '</span><span>&rarr;</span></div>' +
+            '</a>'
+          );
+        }).join("");
+        dropEl.classList.add("open");
+      }
+
+      function makeCardHtml(it) {
+        const img = coverUrl(it.cv);
+        const thumbHtml = img
+          ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.remove()">'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v10M15 4v10M12 14v6"/></svg>';
+        return (
+          '<a class="song-row" href="' + esc(songUrl(it)) + '" data-tid="' + esc(it.id) + '">' +
+            '<div class="thumb">' + thumbHtml + '</div>' +
+            '<div class="song-info">' +
+              '<div class="song-title">' + esc(it.t) + '</div>' +
+              '<div class="song-artist">' + esc(it.a || "Don Midi") + '</div>' +
+            '</div>' +
+            '<div class="song-right">' +
+              '<span class="song-price">$' + esc(it.p || "6.99") + '</span>' +
+              '<span class="song-lang">' + esc(it.l || "en") + '</span>' +
+            '</div>' +
+          '</a>'
+        );
+      }
+
+      function renderCatalog() {
+        const total = filteredItems.length;
+        const slice = filteredItems.slice(0, shown);
+        countEl.textContent = total.toLocaleString("en-US") + " arrangements";
+        if (!total) {
+          gridEl.innerHTML =
+            '<div class="empty-box" style="grid-column:1/-1;">' +
+              '<h3>No songs match that filter</h3>' +
+              '<p>Try another title or artist, or submit a request for the next batch.</p>' +
+              '<a class="btn-primary" href="./survey.html">Request a song</a>' +
+            '</div>';
+          loadWrap.style.display = "none";
+          return;
+        }
+        gridEl.innerHTML = slice.map(makeCardHtml).join("");
+        loadWrap.style.display = shown < total ? "flex" : "none";
+        if (shown < total) {
+          loadBtn.textContent = "Load " + Math.min(PAGE_SIZE, total - shown) + " more (" + (total - shown).toLocaleString("en-US") + " left)";
+        }
+      }
+
+      searchEl.addEventListener("input", function (e) {
+        query = e.target.value || "";
+        applyFilter();
+      });
+
+      clearBtn.addEventListener("click", function () {
+        searchEl.value = "";
+        query = "";
+        applyFilter();
+        searchEl.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchEl && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchEl.focus();
+        } else if (e.key === "Escape") {
+          dropEl.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".search-block")) {
+          dropEl.classList.remove("open");
+        }
+      });
+
+      pillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-lang]");
+        if (!btn) return;
+        activeLang = btn.getAttribute("data-lang");
+        [...pillsEl.querySelectorAll(".lang-pill")].forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        applyFilter();
+      });
+
+      loadBtn.addEventListener("click", function () {
+        shown += PAGE_SIZE;
+        renderCatalog();
+      });
+
+      gridEl.addEventListener("mouseover", function (e) {
+        const row = e.target.closest(".song-row[data-tid]");
+        if (!row) return;
+        const tid = row.getAttribute("data-tid");
+        const found = filteredItems.find(function (x) { return String(x.id) === tid; });
+        if (found) setStage(found);
+      });
+
+      fetch("./catalog.json", { cache: "no-cache" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          allItems = Array.isArray(data && data.items) ? data.items : [];
+          document.getElementById("stat-songs").textContent = allItems.length.toLocaleString("en-US");
+          document.getElementById("hero-badge").textContent = allItems.length.toLocaleString("en-US") + " PIANO ARRANGEMENTS";
+          const withCover = allItems.find(function (x) { return x.cv && x.t; }) || allItems[0];
+          setStage(withCover);
+          applyFilter();
+        })
+        .catch(function () {
+          countEl.textContent = "Catalog unavailable";
+          gridEl.innerHTML =
+            '<div class="empty-box" style="grid-column:1/-1;">' +
+              '<h3>Could not load the catalog</h3>' +
+              '<p>Visit the Whop store directly or request a song below.</p>' +
+              '<a class="btn-primary" href="https://whop.com/don-midi/">Open Whop Store</a>' +
+            '</div>';
+        });
+    })();
+  </script>
+</body>
+</html>
