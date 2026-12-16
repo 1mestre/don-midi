@@ -478,7 +478,7 @@
 
     <aside class="buy-card">
       <h1 class="buy-title" id="buy-title">Piano Sheet Music &amp; MIDI</h1>
-      <div class="price-val" id="price-val">$4.99</div>
+      <div class="price-val" id="price-val">$6.99</div>
       <a class="buy-btn" id="buy-btn" href="#">Buy now</a>
       <div class="powered">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fa4616" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -682,8 +682,9 @@
       const title = (params.get("t") || "").trim() || "Piano Sheet Music";
       const artist = (params.get("a") || "").trim() || "Don Midi";
       const langRaw = (params.get("l") || "en").trim().toLowerCase().split(/[-_]/)[0];
-      const priceNum = parseFloat((params.get("p") || "4.99").trim());
-      const priceText = Number.isFinite(priceNum) && priceNum > 0 ? `$${priceNum.toFixed(2)}` : "$4.99";
+      // Every song uses the single price 6.99; ignore old p=4.99 links that
+      // would show a stale price while checkout charges 6.99.
+      const priceText = "$6.99";
       const cvRef = (params.get("cv") || "").trim();
       const scRef = (params.get("sc") || "").trim();
       const t = COPY[langRaw] || COPY.en;

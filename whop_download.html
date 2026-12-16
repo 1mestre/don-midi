@@ -101,6 +101,52 @@
       line-height: 1.5;
       color: var(--muted);
     }
+    .offers {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .offer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .offer-card:hover { background: #ebebf0; }
+    .offer-card:active { transform: scale(0.99); }
+    .offer-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .offer-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .offer-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .offer-arrow {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
     .hidden { display: none !important; }
     @media (max-width: 520px) {
       .panel { padding: 32px 24px; border-radius: 20px; }
@@ -120,6 +166,25 @@
       <button class="link-subtle" id="pdfBtn" type="button">Download PDF only</button>
     </div>
 
+    <div class="offers">
+      <a class="offer-card" id="surveyCard" href="./survey.html">
+        <div>
+          <div class="offer-kicker" id="srvKicker">Free gift · 45 sec</div>
+          <div class="offer-title" id="srvTitle">Any song you want, free</div>
+          <div class="offer-sub" id="srvSub">Answer 6 quick questions and request any PDF + MIDI.</div>
+        </div>
+        <span class="offer-arrow">&rarr;</span>
+      </a>
+      <a class="offer-card" id="memCard" href="https://whop.com/checkout/plan_mZnDncdFxS9ap?promoCode=FIRST5" target="_blank" rel="noopener">
+        <div>
+          <div class="offer-kicker" id="memKicker">All-Access · 50% OFF (FIRST5)</div>
+          <div class="offer-title" id="memTitle">20 songs/month for $4.99/mo</div>
+          <div class="offer-sub" id="memSub">First 2 months 50% off with code FIRST5 (then $9.99/mo).</div>
+        </div>
+        <span class="offer-arrow">&rarr;</span>
+      </a>
+    </div>
+
     <p class="foot" id="foot">A copy is also in your email and Whop messages.</p>
   </main>
 
@@ -135,13 +200,13 @@
       var label = artist && title ? (artist + " - " + title) : (title || "Don Midi Sheet Music");
 
       var COPY = {
-        en: { kicker: "Confirmed", sub: "Your download should start on its own. If it does not, use the button below.", zip: "Download ZIP", prep: "Preparing file...", saved: "Saved as \"{f}\".", missing: "No file was attached to this link. Check your email or Whop messages.", pdf: "Download PDF only", foot: "A copy is also in your email and Whop messages.", pdfSuffix: "Sheet Music" },
-        es: { kicker: "Confirmado", sub: "Tu descarga debería empezar sola. Si no empieza, usa el botón de abajo.", zip: "Descargar ZIP", prep: "Preparando archivo...", saved: "Guardado como «{f}».", missing: "No encontramos un archivo en este enlace. Revisa tu correo o tus mensajes de Whop.", pdf: "Descargar solo el PDF", foot: "También te enviamos una copia por correo y al chat de Whop.", pdfSuffix: "Partitura" },
-        de: { kicker: "Bestätigt", sub: "Dein Download sollte automatisch starten. Falls nicht, nutze den Button unten.", zip: "ZIP herunterladen", prep: "Datei wird vorbereitet...", saved: "Gespeichert als „{f}“.", missing: "Kein Download-Link gefunden. Prüfe bitte deine E-Mail oder Whop-Nachrichten.", pdf: "Nur Noten-PDF laden", foot: "Eine Kopie liegt auch in deiner E-Mail und im Whop-Chat.", pdfSuffix: "Noten" },
-        fr: { kicker: "Confirmé", sub: "Le téléchargement devrait démarrer seul. Sinon, utilisez le bouton ci-dessous.", zip: "Télécharger le ZIP", prep: "Préparation...", saved: "Enregistré sous « {f} ».", missing: "Aucun fichier trouvé dans ce lien. Vérifiez votre e-mail ou vos messages Whop.", pdf: "Télécharger le PDF seul", foot: "Une copie vous a aussi été envoyée par e-mail et sur Whop.", pdfSuffix: "Partition" },
-        nl: { kicker: "Bevestigd", sub: "Je download start vanzelf. Gebruik anders de knop hieronder.", zip: "ZIP downloaden", prep: "Bestand voorbereiden...", saved: "Opgeslagen als '{f}'.", missing: "Geen bestand gevonden in deze link. Bekijk je e-mail of Whop-berichten.", pdf: "Alleen PDF downloaden", foot: "Een kopie staat ook in je e-mail en Whop-berichten.", pdfSuffix: "Bladmuziek" },
-        pt: { kicker: "Confirmado", sub: "Seu download deve começar sozinho. Se não começar, use o botão abaixo.", zip: "Baixar ZIP", prep: "Preparando arquivo...", saved: "Salvo como \"{f}\".", missing: "Nenhum arquivo neste link. Confira seu e-mail ou suas mensagens no Whop.", pdf: "Baixar apenas o PDF", foot: "Uma cópia também foi enviada para seu e-mail e chat do Whop.", pdfSuffix: "Partitura" },
-        it: { kicker: "Confermato", sub: "Il download dovrebbe partire da solo. Altrimenti usa il pulsante qui sotto.", zip: "Scarica ZIP", prep: "Preparazione...", saved: "Salvato come \"{f}\".", missing: "Nessun file trovato in questo link. Controlla email o messaggi Whop.", pdf: "Scarica solo PDF", foot: "Una copia è anche nella tua email e nei messaggi Whop.", pdfSuffix: "Spartito" }
+        en: { kicker: "Confirmed", sub: "Your download should start on its own. If it does not, use the button below.", zip: "Download ZIP", prep: "Preparing file...", saved: "Saved as \"{f}\".", missing: "No file was attached to this link. Check your email or Whop messages.", pdf: "Download PDF only", foot: "A copy is also in your email and Whop messages.", pdfSuffix: "Sheet Music", srvK: "Free gift · 45 sec", srvT: "Any song you want, free", srvS: "Answer 6 quick questions and pick any PDF + MIDI.", memK: "All-Access · 50% off (FIRST5)", memT: "20 songs/mo for $4.99/mo", memS: "First 2 months 50% off with code FIRST5 ($9.99/mo after)." },
+        es: { kicker: "Confirmado", sub: "Tu descarga debería empezar sola. Si no empieza, usa el botón de abajo.", zip: "Descargar ZIP", prep: "Preparando archivo...", saved: "Guardado como «{f}».", missing: "No encontramos un archivo en este enlace. Revisa tu correo o tus mensajes de Whop.", pdf: "Descargar solo el PDF", foot: "También te enviamos una copia por correo y al chat de Whop.", pdfSuffix: "Partitura", srvK: "Regalo · 45 seg", srvT: "Cualquier canción, gratis", srvS: "Responde 6 preguntas rápidas y pide cualquier PDF + MIDI.", memK: "All-Access · 50% off (FIRST5)", memT: "20 canciones/mes por $4.99/mes", memS: "50% off tus 2 primeros meses con el código FIRST5 (luego $9.99/mes)." },
+        de: { kicker: "Bestätigt", sub: "Dein Download sollte automatisch starten. Falls nicht, nutze den Button unten.", zip: "ZIP herunterladen", prep: "Datei wird vorbereitet...", saved: "Gespeichert als „{f}“.", missing: "Kein Download-Link gefunden. Prüfe bitte deine E-Mail oder Whop-Nachrichten.", pdf: "Nur Noten-PDF laden", foot: "Eine Kopie liegt auch in deiner E-Mail und im Whop-Chat.", pdfSuffix: "Noten", srvK: "Geschenk · 45 Sek.", srvT: "Jeder Wunschsong gratis", srvS: "6 kurze Fragen beantworten und PDF + MIDI wählen.", memK: "All-Access · 50% Rabatt (FIRST5)", memT: "20 Songs/Monat für $4.99/Monat", memS: "50% Rabatt für 2 Monate mit Code FIRST5 (danach $9.99/Monat)." },
+        fr: { kicker: "Confirmé", sub: "Le téléchargement devrait démarrer seul. Sinon, utilisez le bouton ci-dessous.", zip: "Télécharger le ZIP", prep: "Préparation...", saved: "Enregistré sous « {f} ».", missing: "Aucun fichier trouvé dans ce lien. Vérifiez votre e-mail ou vos messages Whop.", pdf: "Télécharger le PDF seul", foot: "Une copie vous a aussi été envoyée par e-mail et sur Whop.", pdfSuffix: "Partition", srvK: "Cadeau · 45 sec", srvT: "Le morceau de votre choix offert", srvS: "Répondez à 6 questions et demandez un PDF + MIDI.", memK: "All-Access · -50% (FIRST5)", memT: "20 morceaux/mois à 4,99 $/mois", memS: "-50% pendant 2 mois avec le code FIRST5 (puis 9,99 $/mois)." },
+        nl: { kicker: "Bevestigd", sub: "Je download start vanzelf. Gebruik anders de knop hieronder.", zip: "ZIP downloaden", prep: "Bestand voorbereiden...", saved: "Opgeslagen als '{f}'.", missing: "Geen bestand gevonden in deze link. Bekijk je e-mail of Whop-berichten.", pdf: "Alleen PDF downloaden", foot: "Een kopie staat ook in je e-mail en Whop-berichten.", pdfSuffix: "Bladmuziek", srvK: "Cadeau · 45 sec", srvT: "Elk nummer dat je wilt, gratis", srvS: "Beantwoord 6 vragen en kies je gratis PDF + MIDI.", memK: "All-Access · 50% korting (FIRST5)", memT: "20 nummers/mnd voor $4.99/mnd", memS: "Eerste 2 maanden 50% korting met code FIRST5 (daarna $9.99/mnd)." },
+        pt: { kicker: "Confirmado", sub: "Seu download deve começar sozinho. Se não começar, use o botão abaixo.", zip: "Baixar ZIP", prep: "Preparando arquivo...", saved: "Salvo como \"{f}\".", missing: "Nenhum arquivo neste link. Confira seu e-mail ou suas mensagens no Whop.", pdf: "Baixar apenas o PDF", foot: "Uma cópia também foi enviada para seu e-mail e chat do Whop.", pdfSuffix: "Partitura", srvK: "Brinde · 45 seg", srvT: "Qualquer música grátis", srvS: "Responda 6 perguntas e peça qualquer PDF + MIDI.", memK: "All-Access · 50% off (FIRST5)", memT: "20 músicas/mês por $4.99/mês", memS: "50% off nos 2 primeiros meses com o código FIRST5 (depois $9.99/mês)." },
+        it: { kicker: "Confermato", sub: "Il download dovrebbe partire da solo. Altrimenti usa il pulsante qui sotto.", zip: "Scarica ZIP", prep: "Preparazione...", saved: "Salvato come \"{f}\".", missing: "Nessun file trovato in questo link. Controlla email o messaggi Whop.", pdf: "Scarica solo PDF", foot: "Una copia è anche nella tua email e nei messaggi Whop.", pdfSuffix: "Spartito", srvK: "Omaggio · 45 sec", srvT: "Qualsiasi brano gratis", srvS: "Rispondi a 6 domande e scegli il tuo PDF + MIDI.", memK: "All-Access · 50% sconto (FIRST5)", memT: "20 brani/mese a 4,99 $/mese", memS: "50% di sconto per 2 mesi con codice FIRST5 (poi 9,99 $/mese)." }
       };
       var T = COPY[lang] || COPY.en;
 
@@ -178,6 +243,14 @@
       zipBtn.textContent = T.zip;
       pdfBtn.textContent = T.pdf;
       footEl.textContent = T.foot;
+      document.getElementById("srvKicker").textContent = T.srvK;
+      document.getElementById("srvTitle").textContent = T.srvT;
+      document.getElementById("srvSub").textContent = T.srvS;
+      document.getElementById("memKicker").textContent = T.memK;
+      document.getElementById("memTitle").textContent = T.memT;
+      document.getElementById("memSub").textContent = T.memS;
+      var tidParam = params.get("id") || "";
+      document.getElementById("surveyCard").href = "./survey.html?src=dl&lang=" + encodeURIComponent(lang) + (tidParam ? ("&tid=" + encodeURIComponent(tidParam)) : "");
 
       var blobCache = {};
       async function downloadNamed(url, filename, buttonEl) {
