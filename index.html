@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    (function () {
+      var q = new URLSearchParams(window.location.search || "");
+      var c = (q.get("c") || "").trim();
+      if (/^ch_[A-Za-z0-9]+$/.test(c)) {
+        window.location.replace("./whop_product.html" + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
   <title>Don Midi — Piano Sheet Music &amp; MIDI</title>
   <meta name="description" content="Search playable two-hand piano MIDI files, printable PDF sheet music, and editable MusicXML scores from Don Midi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -914,16 +923,7 @@
 
       function songUrl(item) {
         if (item.c) {
-          const p = new URLSearchParams({
-            c: item.c,
-            t: item.t || "",
-            a: item.a || "",
-            l: item.l || "en",
-            p: item.p || "6.99"
-          });
-          if (item.cv) p.set("cv", item.cv);
-          if (item.sc) p.set("sc", item.sc);
-          return "./whop_product.html?" + p.toString();
+          return "./?c=" + encodeURIComponent(item.c);
         }
         return "https://whop.com/don-midi/" + encodeURIComponent(item.pid) + "/";
       }

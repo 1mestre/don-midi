@@ -489,7 +489,8 @@
   </main>
 
   <script>
-    (function () {
+    (async function () {
+      const META_API = "https://marqui-midi-delivery.mestretiktoker122.workers.dev/meta";
       const COPY = {
         en: {
           coverTab: "Cover",
@@ -679,14 +680,46 @@
       const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
       const params = new URLSearchParams(rawSearch || rawHash);
       const cid = (params.get("c") || "").trim();
-      const title = (params.get("t") || "").trim() || "Piano Sheet Music";
-      const artist = (params.get("a") || "").trim() || "Don Midi";
-      const langRaw = (params.get("l") || "en").trim().toLowerCase().split(/[-_]/)[0];
+      let pTitle = (params.get("t") || "").trim();
+      let pArtist = (params.get("a") || "").trim();
+      let pLang = (params.get("l") || "").trim();
+      let cvRef = (params.get("cv") || "").trim();
+      let scRef = (params.get("sc") || "").trim();
+
+      if (/^ch_[A-Za-z0-9]+$/.test(cid) && (!pTitle || !cvRef || !scRef)) {
+        let found = null;
+        try {
+          const ac = new AbortController();
+          const tm = setTimeout(() => ac.abort(), 3200);
+          const mr = await fetch(`${META_API}?c=${encodeURIComponent(cid)}`, { signal: ac.signal });
+          clearTimeout(tm);
+          if (mr.ok) found = await mr.json();
+        } catch {}
+        if (!found || !found.t || (!found.cv && !cvRef)) {
+          try {
+            const cr = await fetch("./catalog.json");
+            if (cr.ok) {
+              const cd = await cr.json();
+              const hit = (cd.items || []).find((x) => x.c === cid);
+              if (hit) found = { ...hit, ...(found || {}), t: (found && found.t) || hit.t, a: (found && found.a) || hit.a, l: (found && found.l) || hit.l, cv: (found && found.cv) || hit.cv, sc: (found && found.sc) || hit.sc };
+            }
+          } catch {}
+        }
+        if (found) {
+          pTitle = pTitle || String(found.t || "").trim();
+          pArtist = pArtist || String(found.a || "").trim();
+          pLang = pLang || String(found.l || "").trim();
+          cvRef = cvRef || String(found.cv || "").trim();
+          scRef = scRef || String(found.sc || "").trim();
+        }
+      }
+
+      const title = pTitle || "Piano Sheet Music";
+      const artist = pArtist || "Don Midi";
+      const langRaw = (pLang || "en").toLowerCase().split(/[-_]/)[0];
       // Every song uses the single price 6.99; ignore old p=4.99 links that
       // would show a stale price while checkout charges 6.99.
       const priceText = "$6.99";
-      const cvRef = (params.get("cv") || "").trim();
-      const scRef = (params.get("sc") || "").trim();
       const t = COPY[langRaw] || COPY.en;
       const cdnRe = /^\d{4}-\d{2}-\d{2}\/[a-f0-9-]+(?:\/[A-Za-z0-9_.-]+)?$/i;
       const cdnBase = "https://assets-2-prod.whop.com/public/uploads/";
