@@ -141,6 +141,12 @@
       line-height: 1.35;
       margin-top: 2px;
     }
+    .offer-review {
+      background: #eef6ff;
+      border-color: rgba(0, 113, 227, 0.22);
+    }
+    .offer-review:hover { background: #e3efff; }
+    .offer-review .offer-kicker { color: var(--accent); }
     .offer-arrow {
       font-size: 16px;
       font-weight: 600;
@@ -167,6 +173,14 @@
     </div>
 
     <div class="offers">
+      <a class="offer-card offer-review" id="reviewCard" href="https://whop.com/don-midi/reviews/" target="_blank" rel="noopener">
+        <div>
+          <div class="offer-kicker" id="revKicker">10-second review · Free song</div>
+          <div class="offer-title" id="revTitle">Liked the arrangement? Review us on Whop</div>
+          <div class="offer-sub" id="revSub">Leave a review in 10 seconds and pick 1 extra song free.</div>
+        </div>
+        <span class="offer-arrow">&rarr;</span>
+      </a>
       <a class="offer-card" id="surveyCard" href="./survey.html">
         <div>
           <div class="offer-kicker" id="srvKicker">Free gift · 45 sec</div>
@@ -294,6 +308,29 @@
       if (safeZip) {
         setTimeout(function () { downloadNamed(safeZip, zipName, zipBtn); }, 250);
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var raw = window.location.hash ? window.location.hash.slice(1) : (window.location.search ? window.location.search.slice(1) : "");
+      var params = new URLSearchParams(raw);
+      var lang = (params.get("l") || "en").toLowerCase().split("-")[0];
+      var R = {
+        en: { rk: "10-second review · Free song", rt: "Liked the arrangement? Review us on Whop", rs: "Leave a review in 10 seconds and pick 1 extra song free.", sk: "Free gift · 45 sec", st: "Claim your free song", ss: "Answer 6 quick questions and request any PDF + MIDI." },
+        es: { rk: "Reseña de 10 seg · Canción gratis", rt: "¿Te gustó el arreglo? Déjanos una reseña en Whop", rs: "Deja una reseña en 10 segundos y te regalamos 1 canción extra a elección.", sk: "Regalo · 45 seg", st: "Reclama tu canción gratis", ss: "Responde 6 preguntas rápidas y pide cualquier PDF + MIDI." },
+        pt: { rk: "Avaliação de 10 seg · Música grátis", rt: "Gostou do arranjo? Avalie-nos no Whop", rs: "Avalie em 10 segundos e ganhe 1 música extra à sua escolha.", sk: "Brinde · 45 seg", st: "Resgate sua música grátis", ss: "Responda 6 perguntas rápidas e peça qualquer PDF + MIDI." },
+        fr: { rk: "Avis en 10 sec · Morceau offert", rt: "L'arrangement vous plaît ? Laissez un avis sur Whop", rs: "Laissez un avis en 10 secondes et choisissez 1 morceau bonus offert.", sk: "Cadeau · 45 sec", st: "Réclamez votre morceau gratuit", ss: "Répondez à 6 questions rapides et demandez n'importe quel PDF + MIDI." },
+        de: { rk: "10-Sek-Bewertung · Song gratis", rt: "Gefällt dir das Arrangement? Bewerte uns auf Whop", rs: "Bewerte uns in 10 Sekunden und wähle 1 zusätzlichen Song gratis.", sk: "Geschenk · 45 Sek.", st: "Hol dir deinen kostenlosen Song", ss: "Beantworte 6 kurze Fragen und wünsche dir beliebiges PDF + MIDI." },
+        it: { rk: "Recensione da 10 sec · Brano gratis", rt: "Ti piace l'arrangiamento? Lasciaci una recensione su Whop", rs: "Lascia una recensione in 10 secondi e ricevi 1 brano extra a scelta.", sk: "Omaggio · 45 sec", st: "Richiedi il tuo brano gratis", ss: "Rispondi a 6 brevi domande e chiedi qualsiasi PDF + MIDI." },
+        nl: { rk: "Review in 10 sec · Nummer gratis", rt: "Leuk arrangement? Laat een review achter op Whop", rs: "Geef in 10 seconden een review en kies 1 extra nummer gratis.", sk: "Cadeau · 45 sec", st: "Claim je gratis nummer", ss: "Beantwoord 6 korte vragen en vraag elk PDF + MIDI aan." }
+      };
+      var t = R[lang] || R.en;
+      document.getElementById("revKicker").textContent = t.rk;
+      document.getElementById("revTitle").textContent = t.rt;
+      document.getElementById("revSub").textContent = t.rs;
+      document.getElementById("srvKicker").textContent = t.sk;
+      document.getElementById("srvTitle").textContent = t.st;
+      document.getElementById("srvSub").textContent = t.ss;
     })();
   </script>
 </body>

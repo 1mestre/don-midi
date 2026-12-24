@@ -6,7 +6,7 @@
   <title>Don Midi — Sheet Music &amp; MIDI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0f1115;
@@ -38,9 +38,34 @@
       margin: 0 auto;
       padding: 32px 24px 64px;
       display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.95fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
       gap: 28px;
       align-items: start;
+    }
+
+    /* Product identity — exact title + artist first */
+    .brand-head { margin-bottom: 16px; }
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .brand-title {
+      margin: 0 0 4px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .brand-artist {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .gallery-wrap {
@@ -133,7 +158,6 @@
       background: #faf9f6;
       border-radius: 10px;
       overflow: hidden;
-      padding: 10px 10px 26px;
       box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.72);
     }
     .score-sheet-frame img {
@@ -143,17 +167,34 @@
       object-position: top center;
       display: block;
     }
-    .score-caption {
+    .score-lock {
       position: absolute;
       inset: auto 0 0 0;
-      height: 24px;
-      background: linear-gradient(to top, #faf9f6 70%, rgba(250, 249, 246, 0));
+      height: 52%;
+      padding: 0 12px 12px;
+      background: linear-gradient(to top, rgba(15, 17, 21, 0.97) 18%, rgba(15, 17, 21, 0.72) 58%, rgba(15, 17, 21, 0));
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      gap: 5px;
+      text-align: center;
+    }
+    .score-lock-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(250, 70, 22, 0.18);
+      border: 1px solid rgba(250, 70, 22, 0.45);
+      display: grid;
+      place-items: center;
+      color: #ff8a65;
+    }
+    .score-lock-txt {
       font-size: 11px;
       font-weight: 600;
-      color: #6b7280;
+      letter-spacing: 0.01em;
+      color: #e5e7eb;
     }
 
     /* Slide 3: macOS Finder folder preview */
@@ -339,52 +380,204 @@
     .check-icon { color: var(--green); flex-shrink: 0; margin-top: 4px; }
     .details .closing { color: var(--muted); margin-bottom: 0; }
 
+    /* Buy / offer stack */
     .buy-card {
       position: sticky;
       top: 28px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .buy-title {
-      margin: 0 0 12px;
-      font-size: 18px;
+    .mini-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .mini-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .mini-id-txt { min-width: 0; }
+    .mini-id-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .mini-id-title {
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mini-id-artist {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #d1d5db;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       line-height: 1.3;
+    }
+    .trust-chip svg { color: var(--green); flex-shrink: 0; }
+
+    .offer {
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .offer-featured {
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(180deg, rgba(250, 70, 22, 0.16), rgba(250, 70, 22, 0.04));
+      box-shadow: 0 14px 34px -22px rgba(250, 70, 22, 0.9);
+    }
+    .offer-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 9px;
+    }
+    .offer-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
       color: var(--ink);
     }
-    .price-val {
+    .offer-price {
       font-family: "JetBrains Mono", monospace;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-top: 6px;
+    }
+    .offer-after {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .offer-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #fbd5c7;
+      margin: 10px 0 12px;
+      font-weight: 500;
     }
     .buy-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 13px 18px;
+      padding: 13px 16px;
       border: none;
       border-radius: 10px;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s var(--ease);
     }
     .buy-btn:hover { background: var(--accent-hover); }
     .buy-btn:active { transform: scale(0.985); }
+
+    .offer-single {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+    }
+    .offer-single .offer-badge {
+      background: rgba(255, 255, 255, 0.1);
+      color: #d1d5db;
+    }
+    .offer-single .offer-title { font-size: 15px; }
+    .offer-single .offer-price { font-size: 20px; margin-top: 2px; }
+    .feat-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #d1d5db;
+    }
+    .feat-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .feat-list svg { color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .buy-btn-single {
+      background: #f4f4f6;
+      color: #0f1115;
+    }
+    .buy-btn-single:hover { background: #ffffff; }
+
+    .custom-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .custom-banner:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .custom-title { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+    .custom-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+    .custom-arrow { color: var(--accent); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+
     .powered {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -402,8 +595,9 @@
       font-size: 13px;
       text-align: center;
     }
+    .hidden { display: none !important; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .shell {
         grid-template-columns: 1fr;
         padding: 18px 16px 48px;
@@ -419,6 +613,12 @@
 <body>
   <main class="shell">
     <section>
+      <header class="brand-head">
+        <div class="brand-kicker" id="brand-kicker">Piano Sheet Music &amp; MIDI</div>
+        <h1 class="brand-title" id="brand-title">Piano Sheet Music</h1>
+        <p class="brand-artist" id="brand-artist">Don Midi</p>
+      </header>
+
       <div class="gallery-wrap">
         <div class="viewport">
           <div class="track" id="track">
@@ -426,7 +626,12 @@
             <div class="slide slide-score-bg" id="slide-preview">
               <div class="score-sheet-frame">
                 <img id="score-img" alt="Preview">
-                <div class="score-caption">Preview</div>
+                <div class="score-lock">
+                  <span class="score-lock-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <span class="score-lock-txt" id="score-lock-txt">Preview · Full PDF unlock after checkout</span>
+                </div>
               </div>
             </div>
             <div class="slide slide-mac-bg">
@@ -477,9 +682,83 @@
     </section>
 
     <aside class="buy-card">
-      <h1 class="buy-title" id="buy-title">Piano Sheet Music &amp; MIDI</h1>
-      <div class="price-val" id="price-val">$6.99</div>
-      <a class="buy-btn" id="buy-btn" href="#">Buy now</a>
+      <div class="mini-id">
+        <div class="mini-thumb" id="mini-thumb">PDF</div>
+        <div class="mini-id-txt">
+          <div class="mini-id-kicker" id="mini-kicker">Unlocking</div>
+          <div class="mini-id-title" id="mini-title">Piano Sheet Music</div>
+          <div class="mini-id-artist" id="mini-artist">Don Midi</div>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <span class="trust-chip">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="badge-synth">Synthesia &amp; DAW ready</span>
+        </span>
+        <span class="trust-chip">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="badge-pdf">Printable PDF</span>
+        </span>
+        <span class="trust-chip">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="badge-count">15,000+ piano arrangements</span>
+        </span>
+        <span class="trust-chip">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="badge-instant">Instant delivery</span>
+        </span>
+      </div>
+
+      <!-- Offer 1: All-Access (featured, BEST VALUE) -->
+      <div class="offer offer-featured">
+        <span class="offer-badge" id="aa-badge">BEST VALUE — SAVE $2 TODAY</span>
+        <div class="offer-title" id="aa-title">All-Access Pass — 20 songs every month</div>
+        <div class="offer-price" id="aa-price">$4.99/mo for your first 2 months</div>
+        <div class="offer-after" id="aa-after">Then $9.99/mo · Cancel anytime</div>
+        <div class="offer-note" id="aa-note">Pay $2 LESS than a single song and unlock THIS song + 19 more today</div>
+        <a class="buy-btn" id="aa-btn" href="https://whop.com/checkout/plan_mZnDncdFxS9ap?promoCode=FIRST5" target="_blank" rel="noopener">Unlock this song + 19 more today</a>
+      </div>
+
+      <!-- Offer 2: Single song ($6.99 one-time) -->
+      <div class="offer offer-single">
+        <span class="offer-badge" id="single-badge">OR JUST THIS SONG — $6.99 ONE-TIME</span>
+        <div class="offer-title" id="single-title">This song, yours forever</div>
+        <div class="offer-price" id="single-price">$6.99</div>
+        <ul class="feat-list">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="f1">Printable PDF sheet music</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="f2">Two-hand piano MIDI</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="f3">75% slow-practice MIDI</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="f4">Editable MusicXML (MuseScore, Sibelius, Finale, Dorico)</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="f5">Instant delivery: download, email &amp; Whop DM</span>
+          </li>
+        </ul>
+        <a class="buy-btn buy-btn-single" id="buy-btn" href="#">Buy this song — $6.99</a>
+      </div>
+
+      <!-- Banner: High-ticket custom arrangement -->
+      <a class="custom-banner" id="custom-link" href="https://donmidi.com/survey.html" target="_blank" rel="noopener">
+        <div>
+          <div class="custom-title" id="custom-title">Need a song that's not in the catalog?</div>
+          <div class="custom-sub" id="custom-sub">Custom arrangement (PDF + MIDI) in under 60 min</div>
+        </div>
+        <span class="custom-arrow">&rarr;</span>
+      </a>
+
       <div class="powered">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fa4616" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span id="powered-txt">Powered by <strong>Whop</strong></span>
@@ -490,7 +769,16 @@
 
   <script>
     (async function () {
-      const META_API = "https://marqui-midi-delivery.mestretiktoker122.workers.dev/meta";
+      const CONFIG = {
+        WORKER: "https://marqui-midi-delivery.mestretiktoker122.workers.dev",
+        META_API: "https://marqui-midi-delivery.mestretiktoker122.workers.dev/meta",
+        ALL_ACCESS_URL: "https://whop.com/checkout/plan_mZnDncdFxS9ap?promoCode=FIRST5",
+        CUSTOM_SURVEY_URL: "https://donmidi.com/survey.html",
+        // Optional: direct checkout for the $29–$49 custom arrangement. When set,
+        // the custom banner points here instead of the survey page.
+        CUSTOM_CHECKOUT_URL: ""
+      };
+
       const COPY = {
         en: {
           coverTab: "Cover",
@@ -509,12 +797,33 @@
           b3: "Playable two-hand Piano MIDI (Left & Right hand) for Synthesia or any DAW",
           close: "Instant digital download right after checkout. Thank you for supporting the covers!",
           suffix: "Piano Sheet Music & MIDI",
-          cta: "Buy now",
+          cta: "Buy this song — $6.99",
           powered: "Powered by",
           packLabel: "SHEET MUSIC + MIDI PACK",
           attrs: "Sheet Music | MusicXML | MIDI",
           err: "This product link is incomplete or invalid.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "You're unlocking",
+          previewLock: "Preview · Full PDF unlocks after checkout",
+          badgeSynth: "Synthesia & DAW ready",
+          badgePdf: "Printable PDF",
+          badgeCount: "15,000+ piano arrangements",
+          badgeInstant: "Instant delivery",
+          aaBadge: "BEST VALUE — SAVE $2 TODAY",
+          aaTitle: "All-Access Pass — 20 songs every month",
+          aaPrice: "$4.99/mo for your first 2 months",
+          aaAfter: "Then $9.99/mo · Cancel anytime",
+          aaNote: "Pay $2 LESS than a single song and unlock THIS song + 19 more today",
+          aaCta: "Unlock this song + 19 more today",
+          singleBadge: "OR JUST THIS SONG — $6.99 ONE-TIME",
+          singleTitle: "This song, yours forever",
+          f1: "Printable PDF sheet music",
+          f2: "Two-hand piano MIDI",
+          f3: "75% slow-practice MIDI",
+          f4: "Editable MusicXML (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Instant delivery: download, email & Whop DM",
+          customTitle: "Need a song that's not in the catalog?",
+          customSub: "Custom arrangement (PDF + MIDI) in under 60 min"
         },
         es: {
           coverTab: "Portada",
@@ -533,12 +842,33 @@
           b3: "Archivo MIDI de piano a dos manos (mano izquierda y derecha) para Synthesia o tu DAW",
           close: "Descarga digital instantánea justo después del pago. ¡Gracias por apoyar los covers!",
           suffix: "Partitura Piano & MIDI",
-          cta: "Comprar ahora",
+          cta: "Comprar esta canción — $6.99",
           powered: "Procesado por",
           packLabel: "PARTITURA + PACK MIDI",
           attrs: "Partitura | MusicXML | MIDI",
           err: "El enlace del producto está incompleto o no es válido.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Estás desbloqueando",
+          previewLock: "Vista previa · El PDF completo se desbloquea tras el pago",
+          badgeSynth: "Compatible Synthesia y DAW",
+          badgePdf: "PDF imprimible",
+          badgeCount: "15,000+ arreglos de piano",
+          badgeInstant: "Entrega instantánea",
+          aaBadge: "MEJOR OPCIÓN — AHORRA $2 HOY",
+          aaTitle: "All-Access Pass — 20 canciones cada mes",
+          aaPrice: "$4.99/mes tus primeros 2 meses",
+          aaAfter: "Luego $9.99/mes · Cancelas cuando quieras",
+          aaNote: "Paga $2 MENOS que una sola canción y desbloquea ESTA canción + 19 más hoy",
+          aaCta: "Desbloquea esta canción + 19 más hoy",
+          singleBadge: "O SOLO ESTA CANCIÓN — $6.99 PAGO ÚNICO",
+          singleTitle: "Esta canción, tuya para siempre",
+          f1: "Partitura PDF imprimible",
+          f2: "MIDI de piano a dos manos",
+          f3: "MIDI lento al 75% para práctica",
+          f4: "MusicXML editable (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Entrega instantánea: descarga, email y DM de Whop",
+          customTitle: "¿Necesitas una canción que no está en el catálogo?",
+          customSub: "Arreglo personalizado (PDF + MIDI) en menos de 60 min"
         },
         pt: {
           coverTab: "Capa",
@@ -557,12 +887,33 @@
           b3: "Arquivo MIDI de piano para duas mãos (mão esquerda e direita) para Synthesia ou DAW",
           close: "Download digital imediato logo após o pagamento. Obrigado por apoiar os covers!",
           suffix: "Partitura Piano & MIDI",
-          cta: "Comprar agora",
+          cta: "Comprar esta música — $6.99",
           powered: "Powered by",
           packLabel: "PARTITURA + PACK MIDI",
           attrs: "Partitura | MusicXML | MIDI",
           err: "Este link do produto está incompleto ou inválido.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Você está desbloqueando",
+          previewLock: "Prévia · PDF completo liberado após o pagamento",
+          badgeSynth: "Compatível com Synthesia e DAW",
+          badgePdf: "PDF imprimível",
+          badgeCount: "15.000+ arranjos de piano",
+          badgeInstant: "Entrega instantânea",
+          aaBadge: "MELHOR OFERTA — ECONOMIZE $2 HOJE",
+          aaTitle: "All-Access Pass — 20 músicas por mês",
+          aaPrice: "$4.99/mês nos 2 primeiros meses",
+          aaAfter: "Depois $9.99/mês · Cancele quando quiser",
+          aaNote: "Pague $2 MENOS que uma única música e desbloqueie ESTA música + 19 hoje",
+          aaCta: "Desbloqueie esta música + 19 hoje",
+          singleBadge: "OU SÓ ESTA MÚSICA — $6.99 PAGAMENTO ÚNICO",
+          singleTitle: "Esta música, sua para sempre",
+          f1: "Partitura em PDF imprimível",
+          f2: "MIDI de piano para duas mãos",
+          f3: "MIDI lento a 75% para prática",
+          f4: "MusicXML editável (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Entrega instantânea: download, email e DM do Whop",
+          customTitle: "Precisa de uma música que não está no catálogo?",
+          customSub: "Arranjo personalizado (PDF + MIDI) em menos de 60 min"
         },
         fr: {
           coverTab: "Pochette",
@@ -581,12 +932,33 @@
           b3: "Fichier MIDI de piano à deux mains (main gauche et main droite) pour Synthesia ou DAW",
           close: "Téléchargement numérique immédiat après paiement. Merci de soutenir les reprises !",
           suffix: "Partition Piano & MIDI",
-          cta: "Acheter maintenant",
+          cta: "Acheter ce morceau — 6,99 $",
           powered: "Propulsé par",
           packLabel: "PARTITION + PACK MIDI",
           attrs: "Partition | MusicXML | MIDI",
           err: "Ce lien produit est incomplet ou invalide.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Vous débloquez",
+          previewLock: "Aperçu · Le PDF complet se débloque après paiement",
+          badgeSynth: "Compatible Synthesia et DAW",
+          badgePdf: "PDF imprimable",
+          badgeCount: "15 000+ arrangements piano",
+          badgeInstant: "Livraison instantanée",
+          aaBadge: "MEILLEURE OFFRE — ÉCONOMISEZ 2 $ AUJOURD'HUI",
+          aaTitle: "All-Access Pass — 20 morceaux par mois",
+          aaPrice: "4,99 $/mois les 2 premiers mois",
+          aaAfter: "Puis 9,99 $/mois · Annulable à tout moment",
+          aaNote: "Payez 2 $ DE MOINS qu'un seul morceau et débloquez CE morceau + 19 autres aujourd'hui",
+          aaCta: "Débloquez ce morceau + 19 autres aujourd'hui",
+          singleBadge: "OU CE MORCEAU SEUL — 6,99 $ PAIEMENT UNIQUE",
+          singleTitle: "Ce morceau, à vous pour toujours",
+          f1: "Partition PDF imprimable",
+          f2: "MIDI piano à deux mains",
+          f3: "MIDI ralenti à 75 % pour la pratique",
+          f4: "MusicXML modifiable (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Livraison instantanée : téléchargement, e-mail et DM Whop",
+          customTitle: "Besoin d'un morceau absent du catalogue ?",
+          customSub: "Arrangement sur mesure (PDF + MIDI) en moins de 60 min"
         },
         de: {
           coverTab: "Cover",
@@ -605,12 +977,33 @@
           b3: "Spielbare zweihändige Klavier-MIDI-Datei (linke und rechte Hand) für Synthesia oder DAW",
           close: "Sofortiger digitaler Download direkt nach dem Kauf. Danke für deine Unterstützung!",
           suffix: "Klaviernoten & MIDI",
-          cta: "Jetzt kaufen",
+          cta: "Diesen Song kaufen — 6,99 $",
           powered: "Powered by",
           packLabel: "NOTEN + MIDI PAKET",
           attrs: "Noten | MusicXML | MIDI",
           err: "Dieser Produktlink ist unvollständig oder ungültig.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Du schaltest frei",
+          previewLock: "Vorschau · Vollständiges PDF nach dem Kauf",
+          badgeSynth: "Synthesia- & DAW-fähig",
+          badgePdf: "Druckbares PDF",
+          badgeCount: "15.000+ Klavierarrangements",
+          badgeInstant: "Sofortige Lieferung",
+          aaBadge: "BESTES ANGEBOT — SPARE HEUTE 2 $",
+          aaTitle: "All-Access Pass — 20 Songs pro Monat",
+          aaPrice: "4,99 $/Monat für die ersten 2 Monate",
+          aaAfter: "Danach 9,99 $/Monat · Jederzeit kündbar",
+          aaNote: "Zahle 2 $ WENIGER als für einen einzelnen Song und schalte DIESEN Song + 19 weitere heute frei",
+          aaCta: "Diesen Song + 19 weitere heute freischalten",
+          singleBadge: "ODER NUR DIESER SONG — 6,99 $ EINMALZAHLUNG",
+          singleTitle: "Dieser Song, für immer deiner",
+          f1: "Druckbares PDF-Notenblatt",
+          f2: "Zweihändiges Klavier-MIDI",
+          f3: "75%-Langsam-Übungs-MIDI",
+          f4: "Bearbeitbares MusicXML (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Sofortige Lieferung: Download, E-Mail & Whop-DM",
+          customTitle: "Brauchst du einen Song, der nicht im Katalog ist?",
+          customSub: "Individuelles Arrangement (PDF + MIDI) in unter 60 Min."
         },
         it: {
           coverTab: "Copertina",
@@ -629,12 +1022,33 @@
           b3: "File MIDI per pianoforte a due mani (mano sinistra e destra) per Synthesia o DAW",
           close: "Download digitale immediato dopo l'acquisto. Grazie per supportare le cover!",
           suffix: "Spartito Piano & MIDI",
-          cta: "Acquista ora",
+          cta: "Acquista questo brano — 6,99 $",
           powered: "Powered by",
           packLabel: "SPARTITO + PACK MIDI",
           attrs: "Spartito | MusicXML | MIDI",
           err: "Questo link del prodotto è incompleto o non valido.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Stai sbloccando",
+          previewLock: "Anteprima · PDF completo sbloccato dopo l'acquisto",
+          badgeSynth: "Compatibile Synthesia e DAW",
+          badgePdf: "PDF stampabile",
+          badgeCount: "15.000+ arrangiamenti per pianoforte",
+          badgeInstant: "Consegna istantanea",
+          aaBadge: "MIGLIORE OFFERTA — RISPARMIA 2 $ OGGI",
+          aaTitle: "All-Access Pass — 20 brani al mese",
+          aaPrice: "4,99 $/mese per i primi 2 mesi",
+          aaAfter: "Poi 9,99 $/mese · Disdici quando vuoi",
+          aaNote: "Paga 2 $ IN MENO di un solo brano e sblocca QUESTO brano + 19 altri oggi",
+          aaCta: "Sblocca questo brano + 19 altri oggi",
+          singleBadge: "OPPURE SOLO QUESTO BRANO — 6,99 $ UNA TANTUM",
+          singleTitle: "Questo brano, tuo per sempre",
+          f1: "Spartito PDF stampabile",
+          f2: "MIDI pianoforte a due mani",
+          f3: "MIDI rallentato al 75% per esercitarsi",
+          f4: "MusicXML modificabile (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Consegna istantanea: download, email e DM Whop",
+          customTitle: "Ti serve un brano che non è in catalogo?",
+          customSub: "Arrangiamento personalizzato (PDF + MIDI) in meno di 60 min"
         },
         nl: {
           coverTab: "Omslag",
@@ -653,12 +1067,33 @@
           b3: "Speelbaar tweehandig piano-MIDI-bestand (linker- en rechterhand) voor Synthesia of DAW",
           close: "Directe digitale download meteen na betaling. Bedankt voor je steun!",
           suffix: "Bladmuziek & MIDI",
-          cta: "Nu kopen",
+          cta: "Dit nummer kopen — $6.99",
           powered: "Powered by",
           packLabel: "BLADMUZIEK + MIDI PACK",
           attrs: "Bladmuziek | MusicXML | MIDI",
           err: "Deze productlink is onvolledig of ongeldig.",
-          fMidPiano: "01_Piano.mid"
+          fMidPiano: "01_Piano.mid",
+          identityKicker: "Je ontgrendelt",
+          previewLock: "Voorbeeld · Volledige PDF na betaling",
+          badgeSynth: "Synthesia- & DAW-klaar",
+          badgePdf: "Afdrukbare PDF",
+          badgeCount: "15.000+ piano-arrangementen",
+          badgeInstant: "Directe levering",
+          aaBadge: "BESTE DEAL — BESPAAR VANDAAG $2",
+          aaTitle: "All-Access Pass — 20 nummers per maand",
+          aaPrice: "$4.99/maand voor je eerste 2 maanden",
+          aaAfter: "Daarna $9.99/maand · Altijd opzegbaar",
+          aaNote: "Betaal $2 MINDER dan voor één nummer en ontgrendel DIT nummer + 19 meer vandaag",
+          aaCta: "Ontgrendel dit nummer + 19 meer vandaag",
+          singleBadge: "OF ALLEEN DIT NUMMER — $6.99 EENMALIG",
+          singleTitle: "Dit nummer, voor altijd van jou",
+          f1: "Afdrukbare PDF-bladmuziek",
+          f2: "Tweehandige piano-MIDI",
+          f3: "75% langzame oefen-MIDI",
+          f4: "Bewerkbare MusicXML (MuseScore, Sibelius, Finale, Dorico)",
+          f5: "Directe levering: download, e-mail & Whop-DM",
+          customTitle: "Een nummer nodig dat niet in de catalogus staat?",
+          customSub: "Maatwerkarrangement (PDF + MIDI) in minder dan 60 min"
         }
       };
 
@@ -672,31 +1107,41 @@
       let cvRef = (params.get("cv") || "").trim();
       let scRef = (params.get("sc") || "").trim();
 
+      // Resolve missing product metadata from /meta (live Whop checkout metadata)
+      // and fall back to catalog.json when needed. Never blocks the page.
       if (/^ch_[A-Za-z0-9]+$/.test(cid) && (!pTitle || !cvRef || !scRef)) {
         let found = null;
         try {
           const ac = new AbortController();
           const tm = setTimeout(() => ac.abort(), 3200);
-          const mr = await fetch(`${META_API}?c=${encodeURIComponent(cid)}`, { signal: ac.signal });
+          const mr = await fetch(`${CONFIG.META_API}?c=${encodeURIComponent(cid)}`, { signal: ac.signal });
           clearTimeout(tm);
           if (mr.ok) found = await mr.json();
-        } catch {}
-        if (!found || !found.t || (!found.cv && !cvRef)) {
+        } catch (e) {}
+        if (!found || !found.t || (!found.cv && !found.sc && !cvRef)) {
           try {
             const cr = await fetch("./catalog.json");
             if (cr.ok) {
               const cd = await cr.json();
               const hit = (cd.items || []).find((x) => x.c === cid);
-              if (hit) found = { ...hit, ...(found || {}), t: (found && found.t) || hit.t, a: (found && found.a) || hit.a, l: (found && found.l) || hit.l, cv: (found && found.cv) || hit.cv, sc: (found && found.sc) || hit.sc };
+              if (hit) {
+                found = Object.assign({}, hit, found || {}, {
+                  t: (found && found.t) || hit.t,
+                  a: (found && found.a) || hit.a,
+                  l: (found && found.l) || hit.l,
+                  cv: (found && found.cv) || hit.cv,
+                  sc: (found && found.sc) || hit.sc
+                });
+              }
             }
-          } catch {}
+          } catch (e) {}
         }
         if (found) {
           pTitle = pTitle || String(found.t || "").trim();
           pArtist = pArtist || String(found.a || "").trim();
           pLang = pLang || String(found.l || "").trim();
-          cvRef = cvRef || String(found.cv || "").trim();
-          scRef = scRef || String(found.sc || "").trim();
+          cvRef = cvRef || String(found.cv || found.cover_ref || found.cover_url || "").trim();
+          scRef = scRef || String(found.sc || found.score_ref || found.score_url || "").trim();
         }
       }
 
@@ -709,11 +1154,82 @@
       const t = COPY[langRaw] || COPY.en;
       const cdnRe = /^\d{4}-\d{2}-\d{2}\/[a-f0-9-]+(?:\/[A-Za-z0-9_.-]+)?$/i;
       const cdnBase = "https://assets-2-prod.whop.com/public/uploads/";
-      const coverUrl = cdnRe.test(cvRef) ? `${cdnBase}${cvRef}` : "";
-      const scoreUrl = cdnRe.test(scRef) ? `${cdnBase}${scRef}` : "";
+      function resolveAsset(ref) {
+        if (!ref) return "";
+        if (/^https:\/\//i.test(ref)) return ref;
+        return cdnRe.test(ref) ? `${cdnBase}${ref}` : "";
+      }
+      const coverUrl = resolveAsset(cvRef);
+      const scoreUrl = resolveAsset(scRef);
 
       document.documentElement.lang = COPY[langRaw] ? langRaw : "en";
       document.title = `${artist} - ${title} (${t.suffix})`;
+
+      // Fail-silent funnel telemetry. Never blocks navigation.
+      const trackId = cid || (params.get("tid") || "").trim();
+      function track(event) {
+        try {
+          const body = JSON.stringify({ event: event, track_id: trackId, lang: langRaw || "en" });
+          const url = `${CONFIG.WORKER}/api/funnel-event`;
+          if (navigator.sendBeacon) {
+            // text/plain avoids a CORS preflight; the worker parses JSON from the body.
+            navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+          } else if (window.fetch) {
+            fetch(url, { method: "POST", headers: { "content-type": "text/plain" }, body: body, keepalive: true }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      // Identity
+      document.getElementById("brand-kicker").textContent = t.packLabel;
+      document.getElementById("brand-title").textContent = title;
+      document.getElementById("brand-artist").textContent = artist;
+      document.getElementById("mini-kicker").textContent = t.identityKicker;
+      document.getElementById("mini-title").textContent = title;
+      document.getElementById("mini-artist").textContent = artist;
+      document.getElementById("mini-title").title = title;
+
+      const miniThumb = document.getElementById("mini-thumb");
+      if (coverUrl) {
+        const mImg = document.createElement("img");
+        mImg.src = coverUrl;
+        mImg.alt = title;
+        mImg.style.width = "100%";
+        mImg.style.height = "100%";
+        mImg.style.objectFit = "cover";
+        miniThumb.textContent = "";
+        miniThumb.appendChild(mImg);
+      }
+
+      // Trust badges
+      document.getElementById("badge-synth").textContent = t.badgeSynth;
+      document.getElementById("badge-pdf").textContent = t.badgePdf;
+      document.getElementById("badge-count").textContent = t.badgeCount;
+      document.getElementById("badge-instant").textContent = t.badgeInstant;
+
+      // Offer stack copy
+      document.getElementById("aa-badge").textContent = t.aaBadge;
+      document.getElementById("aa-title").textContent = t.aaTitle;
+      document.getElementById("aa-price").textContent = t.aaPrice;
+      document.getElementById("aa-after").textContent = t.aaAfter;
+      document.getElementById("aa-note").textContent = t.aaNote;
+      const aaBtn = document.getElementById("aa-btn");
+      aaBtn.textContent = t.aaCta;
+      aaBtn.href = CONFIG.ALL_ACCESS_URL;
+
+      document.getElementById("single-badge").textContent = t.singleBadge;
+      document.getElementById("single-title").textContent = t.singleTitle;
+      document.getElementById("single-price").textContent = priceText;
+      document.getElementById("f1").textContent = t.f1;
+      document.getElementById("f2").textContent = t.f2;
+      document.getElementById("f3").textContent = t.f3;
+      document.getElementById("f4").textContent = t.f4;
+      document.getElementById("f5").textContent = t.f5;
+
+      document.getElementById("custom-title").textContent = t.customTitle;
+      document.getElementById("custom-sub").textContent = t.customSub;
+      const customLink = document.getElementById("custom-link");
+      customLink.href = CONFIG.CUSTOM_CHECKOUT_URL || CONFIG.CUSTOM_SURVEY_URL;
 
       const slideCover = document.getElementById("slide-cover");
       const tb0 = document.getElementById("tb0");
@@ -739,10 +1255,12 @@
       slidesOrder.push({ id: "tb0", idx: 0 });
       const slidePreviewEl = document.getElementById("slide-preview");
       const tb1 = document.getElementById("tb1");
-      if (scoreUrl) {
-        document.getElementById("score-img").src = scoreUrl;
+      const previewSrc = scoreUrl || coverUrl;
+      if (previewSrc) {
+        document.getElementById("score-img").src = previewSrc;
+        document.getElementById("score-lock-txt").textContent = t.previewLock;
         const mini2 = document.createElement("img");
-        mini2.src = scoreUrl;
+        mini2.src = previewSrc;
         mini2.alt = "Preview";
         document.getElementById("tb1-thumb").replaceWith(mini2);
         slidesOrder.push({ id: "tb1", idx: 1 });
@@ -786,8 +1304,6 @@
       });
       document.getElementById("desc-close").textContent = t.close;
 
-      document.getElementById("buy-title").textContent = `${artist} - ${title} (${t.suffix})`;
-      document.getElementById("price-val").textContent = priceText;
       const buyBtn = document.getElementById("buy-btn");
       buyBtn.textContent = t.cta;
       document.getElementById("powered-txt").innerHTML = `${t.powered} <strong>Whop</strong>`;
@@ -800,11 +1316,16 @@
         errBox.hidden = false;
       }
 
-      const track = document.getElementById("track");
+      // CTA telemetry (beacon fires on click, navigation is never awaited)
+      buyBtn.addEventListener("click", () => track("cta_single"));
+      aaBtn.addEventListener("click", () => track("cta_all_access"));
+      customLink.addEventListener("click", () => track("cta_custom"));
+
+      const trackEl = document.getElementById("track");
       const counter = document.getElementById("counter");
       const activeCount = slidesOrder.length;
       if (activeCount === 2) {
-        track.style.width = "200%";
+        trackEl.style.width = "200%";
         document.querySelectorAll(".slide").forEach((s) => {
           if (s.style.display !== "none") s.style.width = "50%";
         });
@@ -813,7 +1334,7 @@
       function goPos(nextPos) {
         pos = ((nextPos % activeCount) + activeCount) % activeCount;
         const pct = activeCount === 2 ? pos * 50 : pos * 33.333333;
-        track.style.transform = `translateX(-${pct}%)`;
+        trackEl.style.transform = `translateX(-${pct}%)`;
         counter.textContent = `${pos + 1} / ${activeCount}`;
         slidesOrder.forEach((s, i) => {
           document.getElementById(s.id).classList.toggle("active", i === pos);
@@ -829,6 +1350,8 @@
         if (e.key === "ArrowLeft") goPos(pos - 1);
       });
       goPos(0);
+
+      track("landing_view");
     })();
   </script>
 </body>
